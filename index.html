@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umamusume — Grandmasters Training Guide</title>
+  <link rel="icon" type="image/png" href="assets/umas/mcqueen.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="pill-badge">Grandmasters Scenario • Global</span>
+        <h1>Umamusume Training Guide</h1>
+      </div>
+      <div class="mode-switch" id="mode-switch" role="group" aria-label="Build Mode">
+        <button class="mode-btn active" data-mode="cm">Champions Meeting</button>
+        <button class="mode-btn" data-mode="tt">Team Trials</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Compact Universal Character Selector -->
+    <section class="card selector-card" id="selector-card">
+      <div class="mobile-selector-bar">
+        <div class="mobile-selected-wrap">
+          <img class="uma-avatar sm" id="mobile-selected-img" alt="" />
+          <div class="mobile-selected-info">
+            <span class="muted small">Selected Uma</span>
+            <strong id="mobile-selected-name">Mejiro McQueen</strong>
+          </div>
+        </div>
+        <button class="btn-toggle-picker" id="mobile-toggle-picker" type="button">Change Uma</button>
+      </div>
+      <div class="selector-body" id="selector-body">
+        <div class="selector-controls">
+          <input type="text" id="char-search" placeholder="Search Uma (34 Global trainees)..." />
+          <div class="filter-pills" id="cat-filters">
+            <button class="f-btn active" data-cat="All">All (34)</button>
+            <button class="f-btn" data-cat="Featured">Featured (3)</button>
+            <button class="f-btn" data-cat="Sprint">Sprint</button>
+            <button class="f-btn" data-cat="Mile">Mile</button>
+            <button class="f-btn" data-cat="Medium">Medium</button>
+            <button class="f-btn" data-cat="Long">Long</button>
+            <button class="f-btn" data-cat="Dirt">Dirt</button>
+            <button class="f-btn" data-cat="Debuffer">Debuffer</button>
+          </div>
+        </div>
+        <div class="char-grid" id="char-grid" aria-label="Characters"></div>
+      </div>
+    </section>
+
+    <!-- Character Summary + Mode Note -->
+    <section class="card summary-card" id="summary-card"></section>
+
+    <!-- Target Stats + Support Deck -->
+    <section class="two-col">
+      <div class="card" id="stats-card"></div>
+      <div class="card" id="deck-card"></div>
+    </section>
+
+    <!-- Priority Skills + Training Strategy -->
+    <section class="two-col">
+      <div class="card" id="skills-card"></div>
+      <div class="card" id="strategy-card"></div>
+    </section>
+
+    <!-- Collapsible Grandmasters Quick Ref -->
+    <details class="card quick-ref">
+      <summary>Grandmasters Quick Reference (Three Goddesses &amp; Fragment Rule)</summary>
+      <div class="ref-grid">
+        <div class="ref-item red">
+          <strong>Darley Arabian (Red)</strong>
+          <span>+50 Energy, Great Mood, Lv 6 training &amp; +35% Race Bonus (1 turn). Best for Late Dec races or energy recovery.</span>
+        </div>
+        <div class="ref-item yellow">
+          <strong>Byerley Turk (Yellow)</strong>
+          <span>Forces all supports on a training to Rainbow Train (1 turn). Best for Summer Camp &amp; stacked facilities.</span>
+        </div>
+        <div class="ref-item blue">
+          <strong>Godolphin Barb (Blue)</strong>
+          <span>Guaranteed hints from every support on the training + big Bond boost (1 turn). Best in Junior / early Classic.</span>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:10px;">
+        <strong>Slot #1 &amp; #5 Rule:</strong> Matching the 1st and 5th fragment colors locks that Goddess 100%. Otherwise, whichever of those two appears more across all 8 slots wins (ties = 50/50).
+      </p>
+    </details>
+
+    <!-- Footer with Sources Popup Trigger -->
+    <footer class="site-footer">
+      <span class="muted small">Umamusume: Pretty Derby (Global) • Grandmasters Training Guide</span>
+      <button class="sources-btn" id="open-sources" type="button">
+        <span>Data &amp; Guide Sources</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Sources & Credits Popup Modal -->
+  <div class="modal-backdrop hidden" id="sources-modal" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="sources-modal-title">Data &amp; Guide Sources</h2>
+          <p class="muted small">Click any logo to open the original database or guide.</p>
+        </div>
+        <button class="modal-close" id="close-sources" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="sources-grid">
+        <a class="source-tile" href="https://gametora.com/umamusume/grand-masters" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/gametora.png" alt="GameTora" />
+          <div class="source-info">
+            <strong>GameTora <span class="ext-arrow">↗</span></strong>
+            <span>Grandmasters guide, character stats, support cards, skill icons &amp; portraits</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://umamusu.wiki/" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/umamusuwiki.png" alt="Umamusu Wiki" />
+          <div class="source-info">
+            <strong>Umamusu Wiki <span class="ext-arrow">↗</span></strong>
+            <span>Insight Fragments, Divine Wisdom &amp; scenario mechanics</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://uma.guide/" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/umaguide.png" alt="Uma Guide" />
+          <div class="source-info">
+            <strong>Uma Guide <span class="ext-arrow">↗</span></strong>
+            <span>Global 2nd Anniversary &amp; Grandmasters meta references</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://umamusumedb.com/" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/umamusumedb.png" alt="UmaMusume DB" />
+          <div class="source-info">
+            <strong>UmaMusume DB <span class="ext-arrow">↗</span></strong>
+            <span>Trainee profiles &amp; growth rate lookups</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://www.reddit.com/r/UmaMusume/" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/reddit.png" alt="r/UmaMusume" />
+          <div class="source-info">
+            <strong>r/UmaMusume <span class="ext-arrow">↗</span></strong>
+            <span>Community Slot #1/#5 fragment &amp; Champions Meeting guides</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://gamewith.jp/uma-musume/" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/gamewith.png" alt="GameWith" />
+          <div class="source-info">
+            <strong>GameWith <span class="ext-arrow">↗</span></strong>
+            <span>Skill priorities &amp; career stat benchmarks</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://game8.jp/umamusume" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/game8.png" alt="Game8" />
+          <div class="source-info">
+            <strong>Game8 <span class="ext-arrow">↗</span></strong>
+            <span>Character builds &amp; recovery/unique skill synergies</span>
+          </div>
+        </a>
+        <a class="source-tile" href="https://www.bluestacks.com/blog/game-guides/umamusume-pretty-derby.html" target="_blank" rel="noopener noreferrer">
+          <img class="source-logo" src="assets/logos/bluestacks.png" alt="BlueStacks Guides" />
+          <div class="source-info">
+            <strong>BlueStacks Guides <span class="ext-arrow">↗</span></strong>
+            <span>F2P SR support card &amp; distance tier lists</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile-only Fixed Quick Switch Button -->
+  <button class="mobile-fab" id="mobile-fab" type="button" aria-label="Change Uma">
+    Change Uma
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/cards-extra.js"></script>
+  <script src="js/horses-extra.js"></script>
+  <script src="js/horses-more.js"></script>
+  <script src="js/assets-map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
