@@ -8,6 +8,16 @@
       role: "Main Long-Distance Racer",
       style: "Pace Chaser",
       distance: "Long Distance",
+      raceCategory: "Long",
+      goals: [
+        { year: "Junior", slot: "Late Jun" },
+        { year: "Junior", slot: "Late Dec" },
+        { year: "Classic", slot: "Late Sep" },
+        { year: "Classic", slot: "Late Oct" },
+        { year: "Senior", slot: "Late Apr" },
+        { year: "Senior", slot: "Late Jun" },
+        { year: "Senior", slot: "Late Oct" }
+      ],
       categories: ["Featured", "Long", "Medium"],
       modeNotes: {
         cm: "Champions Meeting: Prioritize consistent Stamina (900–1,100) + Swinging Maestro + Hydrate so she survives 3,000m+ tracks and beats enemy debuffers.",
@@ -68,6 +78,18 @@
         "Pace Chaser Corners ○",
         "Long Distance Straightaways ○"
       ],
+      optionalSkills: [
+        "Professor of Curvature (strong universal mid-race velocity)",
+        "Tail Held High / Slipstream (cheap mid-race trigger)",
+        "Right-Handed ○ / Firm Conditions ○ (green stat boosts for CM track)",
+        "Homestretch Haste (safe final-straight velocity if SP left over)"
+      ],
+      parents: {
+        umas: ["Maruzensky (Red Shift)", "Seiun Sky (Angling x Scheming — if Front)", "Super Creek (Pure Heart recovery)"],
+        blues: "9★ Speed + 9★ Power (covers McQueen's 0% Speed & 0% Power growth)",
+        reds: "Long (aim for S-rank distance aptitude)",
+        lookFor: "Double-circle (◎) compatibility + white sparks: Long Corners ○, Pace Chaser Corners ○, Corner Recovery ○, Right-Handed ○ / Firm Conditions ○."
+      },
       skillNote: "Buy recoveries first if you need safety for Senior Tenno Sho (Spring), then spend remaining SP after the final tournament.",
       strategy: [
         {
@@ -104,6 +126,17 @@
       role: "Main Race Winner / Versatile Attacker",
       style: "Pace Chaser",
       distance: "Mile / Medium (Long capable)",
+      raceCategory: "Medium",
+      goals: [
+        { year: "Junior", slot: "Late Jun" },
+        { year: "Junior", slot: "Late Dec" },
+        { year: "Classic", slot: "Early May" },
+        { year: "Classic", slot: "Late Nov" },
+        { year: "Classic", slot: "Late Dec" },
+        { year: "Senior", slot: "Late Jun" },
+        { year: "Senior", slot: "Late Oct" },
+        { year: "Senior", slot: "Late Dec" }
+      ],
       categories: ["Featured", "Medium", "Mile", "Long"],
       supportsLongToggle: true,
       modeNotes: {
@@ -179,6 +212,18 @@
         "Medium / Long-distance speed skills",
         "Cornering and positioning skills (Professor of Curvature, Tail Held High)"
       ],
+      optionalSkills: [
+        "Corner Recovery ○ / Straightaway Recovery (backup 4th heal if one misses)",
+        "Ramp Up / Playtime's Over! (reliable mid-race positioning)",
+        "Firm Conditions ○ / Standard Distance ○ (cheap track greens)",
+        "Speed Star (Fine Motion) or Head-On (Pace final-corner boost)"
+      ],
+      parents: {
+        umas: ["Maruzensky (Red Shift / LP1211-M)", "Mejiro Dober (Final Corner accel)", "El Condor Pasa (Mile/Medium accel)"],
+        blues: "9★ Power + 9★ Stamina (fills gaps passively during April Inheritance)",
+        reds: "Medium or Mile (aim for S-rank; Long if building Long Mode)",
+        lookFor: "High compatibility + white sparks: Triple 7s, Corner Recovery ○, Straightaway Recovery, Medium/Pace Chaser Corners ○."
+      },
       skillNote: "Important: Festive Miracle benefits from activating recovery skills multiple times (3 recoveries). Verify activation conditions for your intended race distance.",
       strategy: [
         {
@@ -213,6 +258,14 @@
       role: "Dedicated PvP Debuffer (Opponent Disruption)",
       style: "Late Surger (差し)",
       distance: "Medium / Long (PvP Support)",
+      raceCategory: "Medium",
+      goals: [
+        { year: "Junior", slot: "Late Jun" },
+        { year: "Classic", slot: "Late Oct" },
+        { year: "Classic", slot: "Late Dec" },
+        { year: "Senior", slot: "Late Jun" },
+        { year: "Senior", slot: "Late Dec" }
+      ],
       categories: ["Featured", "Debuffer", "Medium", "Long"],
       modeNotes: {
         cm: "Champions Meeting (Primary Role): Not built to win—her job is to sit behind the pack and drain enemy stamina/speed with All-Seeing Eyes + Mystifying Murmur + white debuffs.",
@@ -279,6 +332,18 @@
         "Trick (Rear) / Trick (Front)",
         "Hesitant Front Runners / Pace Chasers (Speed debuff)"
       ],
+      optionalSkills: [
+        "Tether / Dominator (extra late-race speed debuff for Medium)",
+        "Intense Gaze (late-race vision/speed disruption)",
+        "Late Surger Savvy ○ (cheap green Wit +40/+60 to boost debuff proc rate!)",
+        "Corner Recovery ○ (only if needed to survive career races)"
+      ],
+      parents: {
+        umas: ["Gold Ship (Summer '564' — forces a gold debuff proc)", "Symboli Rudolf (debuff white spark carrier)", "Mejiro Dober (Late Surger compatibility)"],
+        blues: "9★ Wit + 9★ Stamina (or Speed) — keeps Wit high for reliable red skill procs",
+        reds: "Medium or Long (matches the Champions Meeting track)",
+        lookFor: "Debuff white sparks (Subdued / Flustered / Hesitant / Trick / Tether) + Late Surger Savvy ○ for extra Wit. Skip pure speed/accel sparks."
+      },
       skillNote: "Click every ! hint icon during career to collect red debuff hints cheaply. Only buy 1–2 speed/recovery skills if needed to pass career goals.",
       strategy: [
         {
@@ -374,6 +439,38 @@
       ...(h.skills.scenario || [])
     ];
 
+    const optSkillsByStyle = {
+      "Front Runner": [
+        "Front Runner Savvy ○ (cheap Wit +40 green + Groundwork trigger)",
+        "Firm Conditions ○ / Right-Handed ○ (track green + Groundwork trigger)",
+        "Ramp Up / Slipstream (safe mid-race lead keeper)",
+        "Homestretch Haste (extra final-straight speed if SP left)"
+      ],
+      "Runaway / Front": [
+        "Corner Recovery ○ (extra safety for Runaway stamina drain)",
+        "Front Runner Savvy ○ / Firm Conditions ○ (Groundwork triggers)",
+        "Playtime's Over! / Slipstream (mid-race lead maintenance)"
+      ],
+      "Pace Chaser": [
+        "Ramp Up / Slipstream (reliable mid-race velocity)",
+        "Corner Recovery ○ (cheap stamina safety for Medium/Long)",
+        "Firm Conditions ○ / Standard Distance ○ (cheap track greens)",
+        "Homestretch Haste (safe final-straight push)"
+      ],
+      "Late Surger": [
+        "Outer Swell / Fighter (strong overtaking value for Late Surgers)",
+        "Slipstream / Ramp Up (mid-race positioning)",
+        "Late Surger Savvy ○ / Firm Conditions ○ (cheap green stats)",
+        "Homestretch Haste (final-straight velocity)"
+      ],
+      "End Closer": [
+        "Uma Stan / Slipstream (keeps pace with the pack early/mid-race)",
+        "Homestretch Haste / Outer Swell (extra late-race kick)",
+        "Firm Conditions ○ / Non-Standard Distance ○ (cheap track greens)",
+        "Corner Recovery ○ (extra stamina buffer for 2500m+ Long)"
+      ]
+    };
+
     return {
       id: h.id,
       featured: false,
@@ -381,7 +478,15 @@
       role: h.subtitle,
       style: h.style,
       distance: `${h.surface} • ${h.distances.join(" / ")}`,
+      raceCategory: d,
+      goals: h.goals || [],
       categories: [...new Set([...h.distances, h.surface === "Dirt" ? "Dirt" : null].filter(Boolean))],
+      parents: {
+        umas: h.parents.uniques || ["Maruzensky (Red Shift)", "Seiun Sky / Mejiro Ryan"],
+        blues: h.parents.blues || "9★ Power + 9★ Stamina",
+        reds: h.parents.reds || `${d} (S-rank)`,
+        lookFor: `Double-circle (◎) compatibility + white sparks: ${(h.parents.whites || []).join(", ")}, plus track greens (Firm Conditions ○, Right/Left-Handed ○).`
+      },
       modeNotes: {
         cm: `Champions Meeting (${d}): Focus on ${h.style} acceleration (${(h.skills.accel || ["inherited accel"])[0]}) and hitting target ${isLong ? "Stamina + 2 Gold recoveries" : "Speed & Power"} benchmarks.`,
         tt: `Team Trials (${d}): Push Wit toward 1,000+ and prioritize consistent, affordable skills that activate every race for higher Team Trials scores.`
@@ -417,6 +522,7 @@
       ],
       deckTip: h.deckPreset.altNote || "Borrow an MLB meta SSR (Kitasan Black / Mejiro Ramonu / Super Creek) and fill remaining slots with MLB SRs.",
       skills: allSkills.slice(0, 7),
+      optionalSkills: optSkillsByStyle[h.style] || optSkillsByStyle["Pace Chaser"],
       skillNote: `Unique: ${h.uniqueSkill} Hold Skill Points until after the Finale to stack all hint discounts.`,
       strategy: [
         {
@@ -472,7 +578,8 @@
     oguriLong: false,
     mobilePickerOpen: false,
     myLB: "any", // "any" | 0..4 (4 = MLB)
-    checkedSkills: new Set()
+    checkedSkills: new Set(),
+    checkedRaces: new Set()
   };
 
   // Limit Break lookup: find card in GM_DATA by name + rarity, else fall back to rarity defaults
@@ -501,6 +608,28 @@
   function getUmaImg(id) {
     return ASSETS.umas[id] || "";
   }
+  function findParentPortrait(label) {
+    const s = label.toLowerCase();
+    const map = [
+      ["maruzensky", "maru_swim"],
+      ["seiun sky", "seiun_sky"],
+      ["mejiro ryan", ""],
+      ["mejiro dober", "mejiro_dober"],
+      ["mejiro mcqueen", "mcqueen"],
+      ["el condor pasa", "el_condor_pasa"],
+      ["super creek", "super_creek"],
+      ["gold ship", "gold_ship"],
+      ["symboli rudolf", "symboli_rudolf"],
+      ["taiki shuttle", "taiki_shuttle"],
+      ["oguri cap", "oguri"],
+      ["smart falcon", "smart_falcon"],
+      ["narita taishin", "narita_taishin"]
+    ];
+    for (const [kw, uid] of map) {
+      if (s.includes(kw) && uid && ASSETS.umas[uid]) return ASSETS.umas[uid];
+    }
+    return "";
+  }
   function getCardImg(card) {
     const key = `${card.rarity}|${cleanName(card.name)}`;
     return ASSETS.cards[key] || "";
@@ -525,8 +654,9 @@
   const summaryCard = document.getElementById("summary-card");
   const statsCard = document.getElementById("stats-card");
   const deckCard = document.getElementById("deck-card");
+  const parentsCard = document.getElementById("parents-card");
   const skillsCard = document.getElementById("skills-card");
-  const strategyCard = document.getElementById("strategy-card");
+  const racesCard = document.getElementById("races-card");
 
   function syncMobilePickerUI() {
     const c = ALL_CHARS[state.charId] || ALL_CHARS.mcqueen;
@@ -617,7 +747,7 @@
       });
     }
 
-    // 2. Target Stats + Goddess Development
+    // 2. Target Stats + Goddess Development + Training Strategy (Merged)
     const statRows = c.supportsLongToggle && state.oguriLong ? c.statsLong : c.stats;
     statsCard.innerHTML = `
       <div class="card-head">
@@ -648,6 +778,24 @@
         </div>
         <div class="small"><strong>Final Selection:</strong> ${c.goddess.finalPick}</div>
         <p class="muted small" style="margin-top:4px;">${c.goddess.note}</p>
+      </div>
+
+      <hr class="section-divider" />
+
+      <div class="card-head">
+        <h2>Training Strategy (By Year)</h2>
+      </div>
+      <div class="year-list">
+        ${c.strategy
+          .map(
+            (y) => `
+          <div class="year-box">
+            <h3>${y.year}</h3>
+            <ul>${y.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+          </div>
+        `
+          )
+          .join("")}
       </div>
     `;
 
@@ -720,7 +868,49 @@
       });
     });
 
-    // 4. Priority Skills Checklist
+    // 3b. Recommended Parents
+    if (parentsCard && c.parents) {
+      parentsCard.innerHTML = `
+        <div class="card-head">
+          <div>
+            <h2>Recommended Parents</h2>
+            <p class="muted">Best parent Umas, Blue/Red sparks &amp; what to look for when borrowing.</p>
+          </div>
+          <span class="tag green">Inheritance</span>
+        </div>
+        <div class="parent-list">
+          <div class="parent-box">
+            <strong class="p-label">Recommended Parent Umas (Inherited Uniques)</strong>
+            <div class="parent-uma-chips">
+              ${c.parents.umas
+                .map((u) => {
+                  const pImg = findParentPortrait(u);
+                  return `<span class="parent-uma-chip">${pImg ? `<img src="${pImg}" alt="" loading="lazy" />` : ""}${u}</span>`;
+                })
+                .join("")}
+            </div>
+          </div>
+          <div class="parent-box">
+            <strong class="p-label">Best Blue Sparks (Stats to Inherit)</strong>
+            <div class="small"><strong>${c.parents.blues}</strong></div>
+          </div>
+          <div class="parent-box">
+            <strong class="p-label">Red Sparks (Aptitude Target)</strong>
+            <div class="small"><strong>${c.parents.reds}</strong></div>
+          </div>
+          <div class="parent-box">
+            <strong class="p-label">What to Look For in Parents (White Sparks &amp; Affinity)</strong>
+            <div class="small">${c.parents.lookFor}</div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Borrow Tip:</strong> Prioritize a 9★ Blue Spark parent with matching Red distance sparks and high compatibility (◎) so April Inheritance events reliably trigger Gold Inspirations.
+        </div>
+      `;
+    }
+
+    // 4. Priority Skills + Optional Leftover SP Skills Checklist
+    const optList = c.optionalSkills || [];
     skillsCard.innerHTML = `
       <div class="card-head">
         <h2>Important Skills (Priority Order)</h2>
@@ -744,6 +934,35 @@
           })
           .join("")}
       </ul>
+      ${
+        optList.length
+          ? `
+        <hr class="section-divider" />
+        <div class="opt-skill-head">
+          <h3>Optional Skills (If You Have Leftover SP)</h3>
+          <span class="tag amber">Safe Picks</span>
+        </div>
+        <ul class="skill-list" style="margin-bottom:10px;">
+          ${optList
+            .map((sk, i) => {
+              const key = `${state.charId}:opt:${i}`;
+              const checked = state.checkedSkills.has(key);
+              const icon = getSkillIcon(sk);
+              return `
+                <li>
+                  <label class="skill-item ${checked ? "checked" : ""}">
+                    <input type="checkbox" data-key="${key}" ${checked ? "checked" : ""} />
+                    ${icon ? `<img class="skill-icon" src="${icon}" alt="" />` : ""}
+                    <span>${sk}</span>
+                  </label>
+                </li>
+              `;
+            })
+            .join("")}
+        </ul>
+      `
+          : ""
+      }
       <div class="callout warn">${c.skillNote}</div>
     `;
 
@@ -755,24 +974,78 @@
       });
     });
 
-    // 5. Training Strategy by Year
-    strategyCard.innerHTML = `
-      <div class="card-head">
-        <h2>Training Strategy (By Year)</h2>
-      </div>
-      <div class="year-list">
-        ${c.strategy
-          .map(
-            (y) => `
-          <div class="year-box">
-            <h3>${y.year}</h3>
-            <ul>${y.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+    // 5. Recommended Optional Races (Outside Goal Races)
+    if (racesCard && window.GM_DATA) {
+      const activeCat = c.supportsLongToggle && state.oguriLong ? "Long" : c.raceCategory || "Medium";
+      const catRecs = (window.GM_DATA.bestOptionalByCategory && window.GM_DATA.bestOptionalByCategory[activeCat]) || [];
+      const optPool = window.GM_DATA.optionalRaces || [];
+      const goals = c.goals || [];
+
+      const races = catRecs
+        .map((rec) => {
+          const race = optPool.find((r) => r.id === rec.raceId);
+          return race ? { ...race, reason: rec.reason } : null;
+        })
+        .filter((r) => r && !goals.some((g) => g.year === r.year && g.slot === r.slot));
+
+      let checkedFans = 0;
+      let checkedCount = 0;
+      for (const r of races) {
+        if (state.checkedRaces.has(`${state.charId}:${r.id}`)) {
+          checkedCount++;
+          checkedFans += Number(String(r.fans).replace(/,/g, "")) || 0;
+        }
+      }
+
+      racesCard.innerHTML = `
+        <div class="card-head">
+          <div>
+            <h2>Recommended Optional Races (Outside Goal Races)</h2>
+            <p class="muted">Best non-goal G1 races for <strong>${c.name}</strong> (${activeCat}) to farm extra Fans, Skill Points &amp; race fragments.</p>
           </div>
-        `
-          )
-          .join("")}
-      </div>
-    `;
+          <span class="tag green">${
+            checkedCount
+              ? `Selected: +${checkedFans.toLocaleString()} Fans (${checkedCount}/${races.length})`
+              : `${races.length} Non-Goal Picks`
+          }</span>
+        </div>
+        <div class="races-grid">
+          ${races
+            .map((r) => {
+              const key = `${state.charId}:${r.id}`;
+              const isChecked = state.checkedRaces.has(key);
+              return `
+                <label class="race-card ${isChecked ? "checked" : ""}">
+                  <input type="checkbox" data-rkey="${key}" ${isChecked ? "checked" : ""} />
+                  <div class="race-body">
+                    <div class="race-top">
+                      <span class="yr-badge yr-${r.year}">${r.year}</span>
+                      <strong>${r.name}</strong>
+                      <span class="tag">${r.grade}</span>
+                    </div>
+                    <div class="race-meta">
+                      <span>${r.slot}</span> • <span>${r.surface} ${r.dist}</span> • <strong>+${r.fans} Fans</strong>
+                    </div>
+                    <div class="race-reason">${r.reason}</div>
+                  </div>
+                </label>
+              `;
+            })
+            .join("")}
+        </div>
+        <div class="callout">
+          <strong>Timing Tip:</strong> Only run optional races when training has weak support stacks (0–1 rainbows). Keep energy at 80–100% entering July Summer Camp, and sync Late Dec races with <strong>Darley Arabian (Red)</strong> for +35% Race Bonus.
+        </div>
+      `;
+
+      racesCard.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) state.checkedRaces.add(cb.dataset.rkey);
+          else state.checkedRaces.delete(cb.dataset.rkey);
+          renderDetail();
+        });
+      });
+    }
   }
 
   // Mobile picker toggle & fixed button

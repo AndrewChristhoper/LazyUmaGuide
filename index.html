@@ -55,17 +55,20 @@
     <!-- Character Summary + Mode Note -->
     <section class="card summary-card" id="summary-card"></section>
 
-    <!-- Target Stats + Support Deck -->
-    <section class="two-col">
-      <div class="card" id="stats-card"></div>
+    <!-- Row 1: Support Deck (1st on mobile) + Target Stats & Training Strategy (Equal Height) -->
+    <section class="two-col equal-row">
       <div class="card" id="deck-card"></div>
+      <div class="card" id="stats-card"></div>
     </section>
 
-    <!-- Priority Skills + Training Strategy -->
-    <section class="two-col">
+    <!-- Row 2: Recommended Parents + Important & Optional Skills (Equal Height) -->
+    <section class="two-col equal-row">
+      <div class="card" id="parents-card"></div>
       <div class="card" id="skills-card"></div>
-      <div class="card" id="strategy-card"></div>
     </section>
+
+    <!-- Row 3: Recommended Optional Races (Outside Goal Races) -->
+    <section class="card" id="races-card"></section>
 
     <!-- Collapsible Grandmasters Quick Ref -->
     <details class="card quick-ref">
