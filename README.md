@@ -1,6 +1,6 @@
 # Umamusume: Pretty Derby (Global) — Grandmasters Training Guide
 
-A lightweight, static web app for **Grandmasters: Legacies Immortal** covering **34 Global trainees**, SSR/SR/R support card alternatives with **0LB–MLB** filtering, Champions Meeting vs. Team Trials notes, priority skill checklists with icons, and a mobile-friendly collapsible selector.
+A lightweight, static web app for **Grandmasters: Legacies Immortal** covering **34 Global trainees**, **English / Bahasa Indonesia (`EN ⇄ ID`)** language toggle, SSR/SR/R support card alternatives with **0LB–MLB** filtering, **Recommended Parents** (Uniques, Blue/Red/White sparks), **Target Stats & Year-by-Year Training Strategy**, **Important & Optional (Leftover SP) Skills** with icons, **Recommended Optional Races (Outside Goal Races)**, **Champions Meeting vs. Team Trials** mode notes, and a mobile-friendly collapsible Uma selector.
 
 ## Hosting on GitHub Pages
 

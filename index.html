@@ -11,12 +11,25 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <span class="pill-badge">Grandmasters Scenario • Global</span>
-        <h1>Umamusume Training Guide</h1>
+        <span class="pill-badge" id="i18n-pill">Grandmasters Scenario • Global</span>
+        <h1 id="i18n-title">Umamusume Training Guide</h1>
       </div>
-      <div class="mode-switch" id="mode-switch" role="group" aria-label="Build Mode">
-        <button class="mode-btn active" data-mode="cm">Champions Meeting</button>
-        <button class="mode-btn" data-mode="tt">Team Trials</button>
+      <div class="header-actions">
+        <button class="lang-switch" id="lang-switch" type="button" title="Switch English / Bahasa Indonesia" aria-label="Switch language between English and Indonesian">
+          <span class="lang-opt active" data-lang="en">
+            <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/></svg>
+            EN
+          </span>
+          <span class="lang-swap-icon" aria-hidden="true">⇄</span>
+          <span class="lang-opt" data-lang="id">
+            <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>
+            ID
+          </span>
+        </button>
+        <div class="mode-switch" id="mode-switch" role="group" aria-label="Build Mode">
+          <button class="mode-btn active" data-mode="cm">Champions Meeting</button>
+          <button class="mode-btn" data-mode="tt">Team Trials</button>
+        </div>
       </div>
     </div>
   </header>
@@ -28,7 +41,7 @@
         <div class="mobile-selected-wrap">
           <img class="uma-avatar sm" id="mobile-selected-img" alt="" />
           <div class="mobile-selected-info">
-            <span class="muted small">Selected Uma</span>
+            <span class="muted small" id="i18n-selected-uma">Selected Uma</span>
             <strong id="mobile-selected-name">Mejiro McQueen</strong>
           </div>
         </div>
@@ -55,15 +68,15 @@
     <!-- Character Summary + Mode Note -->
     <section class="card summary-card" id="summary-card"></section>
 
-    <!-- Row 1: Support Deck (1st on mobile) + Target Stats & Training Strategy (Equal Height) -->
+    <!-- Row 1: Pre-Career Setup — Support Deck + Recommended Parents -->
     <section class="two-col equal-row">
       <div class="card" id="deck-card"></div>
-      <div class="card" id="stats-card"></div>
+      <div class="card" id="parents-card"></div>
     </section>
 
-    <!-- Row 2: Recommended Parents + Important & Optional Skills (Equal Height) -->
+    <!-- Row 2: In-Career Execution — Target Stats & Training Strategy + Important & Optional Skills -->
     <section class="two-col equal-row">
-      <div class="card" id="parents-card"></div>
+      <div class="card" id="stats-card"></div>
       <div class="card" id="skills-card"></div>
     </section>
 
@@ -72,31 +85,31 @@
 
     <!-- Collapsible Grandmasters Quick Ref -->
     <details class="card quick-ref">
-      <summary>Grandmasters Quick Reference (Three Goddesses &amp; Fragment Rule)</summary>
+      <summary id="i18n-quickref-title">Grandmasters Quick Reference (Three Goddesses &amp; Fragment Rule)</summary>
       <div class="ref-grid">
         <div class="ref-item red">
           <strong>Darley Arabian (Red)</strong>
-          <span>+50 Energy, Great Mood, Lv 6 training &amp; +35% Race Bonus (1 turn). Best for Late Dec races or energy recovery.</span>
+          <span id="i18n-ref-darley">+50 Energy, Great Mood, Lv 6 training &amp; +35% Race Bonus (1 turn). Best for Late Dec races or energy recovery.</span>
         </div>
         <div class="ref-item yellow">
           <strong>Byerley Turk (Yellow)</strong>
-          <span>Forces all supports on a training to Rainbow Train (1 turn). Best for Summer Camp &amp; stacked facilities.</span>
+          <span id="i18n-ref-byerley">Forces all supports on a training to Rainbow Train (1 turn). Best for Summer Camp &amp; stacked facilities.</span>
         </div>
         <div class="ref-item blue">
           <strong>Godolphin Barb (Blue)</strong>
-          <span>Guaranteed hints from every support on the training + big Bond boost (1 turn). Best in Junior / early Classic.</span>
+          <span id="i18n-ref-godolphin">Guaranteed hints from every support on the training + big Bond boost (1 turn). Best in Junior / early Classic.</span>
         </div>
       </div>
-      <p class="muted small" style="margin-top:10px;">
+      <p class="muted small" id="i18n-ref-slot" style="margin-top:10px;">
         <strong>Slot #1 &amp; #5 Rule:</strong> Matching the 1st and 5th fragment colors locks that Goddess 100%. Otherwise, whichever of those two appears more across all 8 slots wins (ties = 50/50).
       </p>
     </details>
 
     <!-- Footer with Sources Popup Trigger -->
     <footer class="site-footer">
-      <span class="muted small">Umamusume: Pretty Derby (Global) • Grandmasters Training Guide</span>
+      <span class="muted small" id="i18n-footer-title">Umamusume: Pretty Derby (Global) • Grandmasters Training Guide</span>
       <button class="sources-btn" id="open-sources" type="button">
-        <span>Data &amp; Guide Sources</span>
+        <span id="i18n-sources-btn">Data &amp; Guide Sources</span>
       </button>
     </footer>
   </main>
@@ -107,7 +120,7 @@
       <div class="modal-head">
         <div>
           <h2 id="sources-modal-title">Data &amp; Guide Sources</h2>
-          <p class="muted small">Click any logo to open the original database or guide.</p>
+          <p class="muted small" id="i18n-sources-sub">Click any logo to open the original database or guide.</p>
         </div>
         <button class="modal-close" id="close-sources" type="button" aria-label="Close">&times;</button>
       </div>
@@ -182,6 +195,7 @@
   <script src="js/horses-extra.js"></script>
   <script src="js/horses-more.js"></script>
   <script src="js/assets-map.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

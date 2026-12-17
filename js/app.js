@@ -570,6 +570,7 @@
   }
 
   const state = {
+    lang: (typeof localStorage !== "undefined" && localStorage.getItem("gm_lang")) || "en",
     charId: "mcqueen",
     mode: "cm",
     rarity: "All",
@@ -581,6 +582,42 @@
     checkedSkills: new Set(),
     checkedRaces: new Set()
   };
+
+  const I18N = window.GM_I18N || { en: {}, id: {}, featuredId: {} };
+  const t = () => I18N[state.lang] || I18N.en;
+
+  function applyStaticI18n() {
+    const tr = t();
+    document.documentElement.lang = state.lang;
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.textContent = val;
+    };
+    const setHtml = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.innerHTML = val;
+    };
+    setText("i18n-pill", tr.pillBadge);
+    setText("i18n-title", tr.appTitle);
+    setText("i18n-selected-uma", tr.selectedUma);
+    setText("i18n-quickref-title", tr.quickRefTitle);
+    setText("i18n-ref-darley", tr.refDarley);
+    setText("i18n-ref-byerley", tr.refByerley);
+    setText("i18n-ref-godolphin", tr.refGodolphin);
+    setHtml("i18n-ref-slot", tr.refSlotRuleHtml);
+    setText("i18n-footer-title", tr.footerTitle);
+    setText("i18n-sources-btn", tr.sourcesBtn);
+    setText("sources-modal-title", tr.sourcesModalTitle);
+    setText("i18n-sources-sub", tr.sourcesModalSub);
+    if (charSearch) charSearch.placeholder = tr.searchPlaceholder;
+    const allBtn = catFilters && catFilters.querySelector('[data-cat="All"]');
+    const featBtn = catFilters && catFilters.querySelector('[data-cat="Featured"]');
+    if (allBtn) allBtn.textContent = tr.catAll;
+    if (featBtn) featBtn.textContent = tr.catFeatured;
+    document.querySelectorAll(".lang-opt").forEach((el) => {
+      el.classList.toggle("active", el.dataset.lang === state.lang);
+    });
+  }
 
   // Limit Break lookup: find card in GM_DATA by name + rarity, else fall back to rarity defaults
   const LB_LABEL = { 0: "0LB+", 1: "1LB+", 2: "2LB+", 3: "3LB+", 4: "MLB" };
@@ -659,6 +696,7 @@
   const racesCard = document.getElementById("races-card");
 
   function syncMobilePickerUI() {
+    const tr = t();
     const c = ALL_CHARS[state.charId] || ALL_CHARS.mcqueen;
     if (mobileSelectedName) mobileSelectedName.textContent = c.name;
     if (mobileSelectedImg) {
@@ -667,8 +705,8 @@
       mobileSelectedImg.style.display = src ? "block" : "none";
     }
     if (selectorCard) selectorCard.classList.toggle("mobile-collapsed", !state.mobilePickerOpen);
-    if (mobileTogglePicker) mobileTogglePicker.textContent = state.mobilePickerOpen ? "Done" : "Change Uma";
-    if (mobileFab) mobileFab.textContent = state.mobilePickerOpen ? "Close List" : `Change Uma (${c.name.split(" ")[0]})`;
+    if (mobileTogglePicker) mobileTogglePicker.textContent = state.mobilePickerOpen ? tr.done : tr.changeUma;
+    if (mobileFab) mobileFab.textContent = state.mobilePickerOpen ? tr.closeList : `${tr.changeUma} (${c.name.split(" ")[0]})`;
   }
 
   function renderSelector() {
@@ -695,7 +733,7 @@
         `;
           })
           .join("")
-      : `<p class="muted small" style="padding:8px;">No trainee matches "${state.search}".</p>`;
+      : `<p class="muted small" style="padding:8px;">${t().noMatch(state.search)}</p>`;
 
     charGrid.querySelectorAll(".char-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -708,7 +746,58 @@
   }
 
   function renderDetail() {
+    const tr = t();
+    const isId = state.lang === "id";
     const c = ALL_CHARS[state.charId] || ALL_CHARS.mcqueen;
+    const fId = isId && I18N.featuredId && I18N.featuredId[c.id];
+
+    const roleText = (fId && fId.role) || c.role;
+    const modeNoteText =
+      (fId && fId.modeNotes && fId.modeNotes[state.mode]) ||
+      (isId && !c.featured
+        ? state.mode === "cm"
+          ? `Champions Meeting (${c.raceCategory}): Fokus pada akselerasi ${c.style} dan capai target stat ${c.raceCategory === "Long" ? "Stamina + 2 Gold recovery" : "Speed & Power"}.`
+          : `Team Trials (${c.raceCategory}): Dorong Wit ke 1.000+ dan prioritaskan skill konsisten yang sering aktif di setiap balapan untuk skor Team Trials tinggi.`
+        : c.modeNotes[state.mode]);
+    const statNoteText = (fId && fId.statNote) || c.statNote;
+    const goddessNoteText =
+      (fId && fId.goddessNote) ||
+      (isId && !c.featured
+        ? "Capai Insight Lv 3+ pada ketiga Dewi sebelum Final Grandmasters untuk mendapatkan hint Firm Course Menace."
+        : c.goddess.note);
+    const deckTipText = (fId && fId.deckTip) || c.deckTip;
+    const skillNoteText = (fId && fId.skillNote) || c.skillNote;
+    const strategyList =
+      (fId && fId.strategy) ||
+      (isId && !c.featured
+        ? [
+            {
+              year: "Tahun Junior",
+              bullets: [
+                "Klik tumpukan 3+ support tanpa peduli tipe stat untuk mencapai Orange Bond (80+) sebelum Classic.",
+                "Aktifkan Godolphin Barb (Biru) di awal untuk jaminan skill hint + kenaikan bond cepat.",
+                "Sinkronkan Darley Arabian (Merah) dengan Growth Race (GUR) di Akhir Des."
+              ]
+            },
+            {
+              year: "Tahun Classic",
+              bullets: [
+                c.raceCategory === "Long"
+                  ? "Prioritaskan Rainbow Speed & Stamina agar balapan G1 Long Classic lancar."
+                  : "Rangkai Rainbow Speed & Wit (Wit di energi 45–60% agar tidak boros Rest).",
+                "Rest di Akhir Juni lalu siapkan Byerley Turk (Kuning) saat Summer Camp Juli–Agustus."
+              ]
+            },
+            {
+              year: "Tahun Senior",
+              bullets: [
+                "Dorong Speed ke 1.400–1.500 (jangan overcap melewati 1.500 sebelum Final).",
+                "Bergantian antara Kuning (ledakan Lv 5) dan Merah (isi energi / SWBC Akhir Des +35% Race Bonus).",
+                "Pastikan ketiga Dewi mencapai Insight Lv 3+ sebelum Final Grandmasters."
+              ]
+            }
+          ]
+        : c.strategy);
 
     // 1. Summary
     const umaSrc = getUmaImg(c.id);
@@ -718,7 +807,7 @@
           ${umaSrc ? `<img class="uma-avatar lg" src="${umaSrc}" alt="${c.name}" />` : ""}
           <div>
             <h2>${c.name}</h2>
-            <p class="muted">${c.role}</p>
+            <p class="muted">${roleText}</p>
             <div class="summary-meta">
               <span class="tag green">${c.style}</span>
               <span class="tag">${c.distance}</span>
@@ -729,13 +818,13 @@
         ${
           c.supportsLongToggle
             ? `<button class="toggle-inline ${state.oguriLong ? "active" : ""}" id="oguri-long-btn">
-                ${state.oguriLong ? "Long Mode: ON (1,200 STA)" : "Switch to Long Specialization"}
+                ${state.oguriLong ? tr.longModeOn : tr.switchToLong}
               </button>`
             : ""
         }
       </div>
       <div class="callout ${state.charId === "nature" && state.mode === "tt" ? "warn" : ""}">
-        ${c.modeNotes[state.mode]}
+        ${modeNoteText}
       </div>
     `;
 
@@ -751,8 +840,8 @@
     const statRows = c.supportsLongToggle && state.oguriLong ? c.statsLong : c.stats;
     statsCard.innerHTML = `
       <div class="card-head">
-        <h2>Target Stats</h2>
-        <span class="tag">${c.supportsLongToggle && state.oguriLong ? "Long Specialization" : c.distance}</span>
+        <h2>${tr.targetStats}</h2>
+        <span class="tag">${c.supportsLongToggle && state.oguriLong ? tr.longSpec : c.distance}</span>
       </div>
       <div class="stat-list">
         ${statRows
@@ -767,30 +856,30 @@
           )
           .join("")}
       </div>
-      <p class="muted small" style="margin-top:10px;">${c.statNote}</p>
+      <p class="muted small" style="margin-top:10px;">${statNoteText}</p>
 
       <div class="goddess-box">
-        <h3>Goddess Development Target</h3>
+        <h3>${tr.goddessTarget}</h3>
         <div class="goddess-pills">
           ${c.goddess.levels
             .map((g) => `<span class="g-pill ${g.color}">${g.name}: Lv ${g.lv}</span>`)
             .join("")}
         </div>
-        <div class="small"><strong>Final Selection:</strong> ${c.goddess.finalPick}</div>
-        <p class="muted small" style="margin-top:4px;">${c.goddess.note}</p>
+        <div class="small"><strong>${tr.finalSelection}</strong> ${c.goddess.finalPick}</div>
+        <p class="muted small" style="margin-top:4px;">${goddessNoteText}</p>
       </div>
 
       <hr class="section-divider" />
 
       <div class="card-head">
-        <h2>Training Strategy (By Year)</h2>
+        <h2>${tr.trainingStrategy}</h2>
       </div>
       <div class="year-list">
-        ${c.strategy
+        ${strategyList
           .map(
             (y) => `
           <div class="year-box">
-            <h3>${y.year}</h3>
+            <h3>${tr.yearLabels[y.year] || y.year}</h3>
             <ul>${y.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
           </div>
         `
@@ -803,21 +892,21 @@
     deckCard.innerHTML = `
       <div class="card-head">
         <div>
-          <h2>Support Deck</h2>
-          <p class="muted">Composition: <strong>${c.deckComp}</strong></p>
+          <h2>${tr.supportDeck}</h2>
+          <p class="muted">${tr.composition} <strong>${c.deckComp}</strong></p>
         </div>
         <div class="rarity-bar">
           ${["All", "SSR", "SR", "R"]
-            .map((r) => `<button class="r-btn ${state.rarity === r ? "active" : ""}" data-r="${r}">${r}</button>`)
+            .map((r) => `<button class="r-btn ${state.rarity === r ? "active" : ""}" data-r="${r}">${r === "All" ? tr.showAll : r}</button>`)
             .join("")}
         </div>
       </div>
       <div class="lb-bar">
-        <span class="muted small">My Limit Break:</span>
+        <span class="muted small">${tr.myLB}</span>
         ${["any", 0, 1, 2, 3, 4]
           .map(
             (lb) =>
-              `<button class="lb-btn ${String(state.myLB) === String(lb) ? "active" : ""}" data-lb="${lb}">${lb === "any" ? "Show All" : LB_LABEL[lb].replace("+", "")}</button>`
+              `<button class="lb-btn ${String(state.myLB) === String(lb) ? "active" : ""}" data-lb="${lb}">${lb === "any" ? tr.showAll : LB_LABEL[lb].replace("+", "")}</button>`
           )
           .join("")}
       </div>
@@ -836,14 +925,14 @@
                             const lb = lbInfo(card);
                             const locked = state.myLB !== "any" && lb.min > Number(state.myLB);
                             const thumb = getCardImg(card);
-                            return `<span class="card-chip ${locked ? "lb-locked" : ""}" title="Use at: ${lb.text}${locked ? " — needs higher LB than yours" : ""}">
+                            return `<span class="card-chip ${locked ? "lb-locked" : ""}" title="${lb.text}">
                               ${thumb ? `<img class="card-thumb" src="${thumb}" alt="" loading="lazy" />` : ""}
                               <span class="rar rar-${card.rarity}">${card.rarity}</span>${card.name}
-                              <span class="lb-tag lb-${lb.min}">${locked ? "Needs " : ""}${lb.label}</span>
+                              <span class="lb-tag lb-${lb.min}">${locked ? tr.needs : ""}${lb.label}</span>
                             </span>`;
                           })
                           .join("")
-                      : `<span class="muted small">No ${state.rarity} card listed for this slot.</span>`
+                      : `<span class="muted small">${tr.noCardForRarity(state.rarity)}</span>`
                   }
                 </div>
               </div>
@@ -851,8 +940,8 @@
           })
           .join("")}
       </div>
-      <p class="muted small" style="margin-top:8px;"><strong>LB guide:</strong> SSRs are usable from 0LB (2LB+ ideal) • SRs need MLB (4LB) to beat low-LB SSRs • R cards are MLB Lv 40 placeholders only. Cards dimmed with "Needs" require a higher LB than you selected — borrow that one from a friend instead.</p>
-      <div class="callout">${c.deckTip}</div>
+      <p class="muted small" style="margin-top:8px;">${tr.lbGuideHtml}</p>
+      <div class="callout">${deckTipText}</div>
     `;
 
     deckCard.querySelectorAll(".r-btn").forEach((btn) => {
@@ -873,14 +962,14 @@
       parentsCard.innerHTML = `
         <div class="card-head">
           <div>
-            <h2>Recommended Parents</h2>
-            <p class="muted">Best parent Umas, Blue/Red sparks &amp; what to look for when borrowing.</p>
+            <h2>${tr.recParents}</h2>
+            <p class="muted">${tr.recParentsSub}</p>
           </div>
-          <span class="tag green">Inheritance</span>
+          <span class="tag green">${tr.inheritanceTag}</span>
         </div>
         <div class="parent-list">
           <div class="parent-box">
-            <strong class="p-label">Recommended Parent Umas (Inherited Uniques)</strong>
+            <strong class="p-label">${tr.recParentUmas}</strong>
             <div class="parent-uma-chips">
               ${c.parents.umas
                 .map((u) => {
@@ -891,21 +980,19 @@
             </div>
           </div>
           <div class="parent-box">
-            <strong class="p-label">Best Blue Sparks (Stats to Inherit)</strong>
+            <strong class="p-label">${tr.bestBlueSparks}</strong>
             <div class="small"><strong>${c.parents.blues}</strong></div>
           </div>
           <div class="parent-box">
-            <strong class="p-label">Red Sparks (Aptitude Target)</strong>
+            <strong class="p-label">${tr.redSparks}</strong>
             <div class="small"><strong>${c.parents.reds}</strong></div>
           </div>
           <div class="parent-box">
-            <strong class="p-label">What to Look For in Parents (White Sparks &amp; Affinity)</strong>
+            <strong class="p-label">${tr.whatToLookFor}</strong>
             <div class="small">${c.parents.lookFor}</div>
           </div>
         </div>
-        <div class="callout">
-          <strong>Borrow Tip:</strong> Prioritize a 9★ Blue Spark parent with matching Red distance sparks and high compatibility (◎) so April Inheritance events reliably trigger Gold Inspirations.
-        </div>
+        <div class="callout">${tr.borrowTipHtml}</div>
       `;
     }
 
@@ -913,8 +1000,8 @@
     const optList = c.optionalSkills || [];
     skillsCard.innerHTML = `
       <div class="card-head">
-        <h2>Important Skills (Priority Order)</h2>
-        <span class="muted small">Click to check off</span>
+        <h2>${tr.importantSkills}</h2>
+        <span class="muted small">${tr.clickToCheck}</span>
       </div>
       <ul class="skill-list">
         ${c.skills
@@ -939,8 +1026,8 @@
           ? `
         <hr class="section-divider" />
         <div class="opt-skill-head">
-          <h3>Optional Skills (If You Have Leftover SP)</h3>
-          <span class="tag amber">Safe Picks</span>
+          <h3>${tr.optionalSkills}</h3>
+          <span class="tag amber">${tr.safePicks}</span>
         </div>
         <ul class="skill-list" style="margin-bottom:10px;">
           ${optList
@@ -963,7 +1050,7 @@
       `
           : ""
       }
-      <div class="callout warn">${c.skillNote}</div>
+      <div class="callout warn">${skillNoteText}</div>
     `;
 
     skillsCard.querySelectorAll("input[type='checkbox']").forEach((cb) => {
@@ -1000,13 +1087,13 @@
       racesCard.innerHTML = `
         <div class="card-head">
           <div>
-            <h2>Recommended Optional Races (Outside Goal Races)</h2>
-            <p class="muted">Best non-goal G1 races for <strong>${c.name}</strong> (${activeCat}) to farm extra Fans, Skill Points &amp; race fragments.</p>
+            <h2>${tr.recRaces}</h2>
+            <p class="muted">${tr.recRacesSub(c.name, activeCat)}</p>
           </div>
           <span class="tag green">${
             checkedCount
-              ? `Selected: +${checkedFans.toLocaleString()} Fans (${checkedCount}/${races.length})`
-              : `${races.length} Non-Goal Picks`
+              ? tr.selectedFans(checkedFans.toLocaleString(), checkedCount, races.length)
+              : tr.nonGoalPicks(races.length)
           }</span>
         </div>
         <div class="races-grid">
@@ -1033,9 +1120,7 @@
             })
             .join("")}
         </div>
-        <div class="callout">
-          <strong>Timing Tip:</strong> Only run optional races when training has weak support stacks (0–1 rainbows). Keep energy at 80–100% entering July Summer Camp, and sync Late Dec races with <strong>Darley Arabian (Red)</strong> for +35% Race Bonus.
-        </div>
+        <div class="callout">${tr.raceTimingTipHtml}</div>
       `;
 
       racesCard.querySelectorAll("input[type='checkbox']").forEach((cb) => {
@@ -1106,6 +1191,19 @@
     });
   }
 
+  // Language Switcher (EN ⇄ ID)
+  const langSwitchBtn = document.getElementById("lang-switch");
+  if (langSwitchBtn) {
+    langSwitchBtn.addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "id" : "en";
+      try { localStorage.setItem("gm_lang", state.lang); } catch {}
+      applyStaticI18n();
+      renderSelector();
+      renderDetail();
+    });
+  }
+
+  applyStaticI18n();
   renderSelector();
   renderDetail();
 })();
