@@ -571,6 +571,7 @@
 
   const state = {
     lang: (typeof localStorage !== "undefined" && localStorage.getItem("gm_lang")) || "en",
+    scenario: (typeof localStorage !== "undefined" && localStorage.getItem("gm_scenario")) || "gm", // "gm" | "gc"
     charId: "mcqueen",
     mode: "cm",
     rarity: "All",
@@ -580,8 +581,182 @@
     mobilePickerOpen: false,
     myLB: "any", // "any" | 0..4 (4 = MLB)
     checkedSkills: new Set(),
-    checkedRaces: new Set()
+    checkedRaces: new Set(),
+    selectedDeckMap: {},    // charId -> Array of "rarity|cleanName" (max 6)
+    selectedParentsMap: {}  // charId -> Array of parent label strings (max 2)
   };
+
+  // Support Card signature & hint skills (used to dynamically update Skills from your selected deck)
+  const CARD_SKILLS = {
+    "light hello": ["Playtime's Over!", "Tail Held High", "Energy & Token Boost (Pal)"],
+    "progenitors and guides": ["Ramp Up", "Corner Adept ○", "Straightaway Adept", "Uma Stan", "Sprint/Mile/Medium Corners ○"],
+    "kitasan black": ["Professor of Curvature", "Corner Recovery ○", "Straightaway Recovery", "Corner Adept ○", "Long Corners ○"],
+    "jungle pocket": ["Outer Swell", "Homestretch Haste", "Fighter", "Tokyo Racecourse ○"],
+    "sakura laurel": ["Medium/Long Velocity", "Corner Adept ○", "Deep Breaths"],
+    "biko pegasus": ["Up-Tempo", "Slick Surge", "Sprint/Mile Velocity"],
+    "maruzensky": ["Top Runner", "Front Runner Corners ○", "Early Lead"],
+    "super creek": ["Swinging Maestro", "Corner Recovery ○", "Firm Conditions ○", "Ramp Up", "Deep Breaths"],
+    "satono diamond": ["Long Recovery", "Corner Recovery ○", "Long Corners ○"],
+    "rice shower": ["Swinging Maestro", "Subdued Front Runners / Pace Chasers", "Flustered Pace Chasers"],
+    "fine motion": ["Speed Star", "Calm and Collected", "Right-Handed ○", "Up-Tempo"],
+    "mejiro ramonu": ["Tail Held High", "Corner Adept ○", "Mile/Medium Velocity"],
+    "mr. c.b.": ["Straightaway Spurt", "End Closer Corners ○", "End Closer Straightaways ○"],
+    "vodka": ["Breath of Fresh Air", "Straightaway Recovery", "Late Surger Corners ○"],
+    "mihono bourbon": ["Concentration", "Front Runner Straightaways ○"],
+    "yamanin zephyr": ["Mile Corners ○", "Pace Chaser Straightaways ○"],
+    "haru urara": ["Dirt Corners ○", "Homestretch Haste"],
+    "symboli rudolf": ["Professor of Curvature", "Subdued Front Runners / Pace Chasers", "Tether"],
+    "sweep tosho": ["Straightaway Adept", "Lone Wolf", "Slipstream", "Trick (Rear)"],
+    "king halo": ["Sprint Corners ○", "Homestretch Haste"],
+    "eishin flash": ["Medium Straightaways ○", "Late Surger Corners ○"],
+    "mayano top gun": ["Corner Recovery ○", "Long Corners ○", "Firm Conditions ○"],
+    "manhattan cafe": ["Corner Recovery ○", "Long Corners ○", "Stamina Siphon"],
+    "hishi amazon": ["Straightaway Spurt", "Outer Swell", "End Closer Corners ○"],
+    "daitaku helios": ["Mile Corners ○", "Slipstream"],
+    "yukino bijin": ["No Stopping Me!", "Medium Corners ○"],
+    "marvelous sunday": ["Tail Held High", "Ramp Up", "Hesitant Pace Chasers"],
+    "agnes tachyon": ["Medium Corners ○", "Pace Chaser Straightaways ○", "Corner Recovery ○"],
+    "fuji kiseki": ["Mile Corners ○", "Flustered Front Runners", "Pace Chaser Corners ○"],
+    "air groove": ["Hesitant Front Runners / Pace Chasers", "Flustered Front Runners"]
+  };
+
+  // Build Global Parent Uma Catalog dynamically from ALL 50 trainees in ALL_CHARS
+  // (preserves rich hand-tuned entries for top meta parents and auto-populates all remaining trainees)
+  const META_PARENT_OVERRIDES = {
+    maru_swim: { label: "Maruzensky (Red Shift / LP1211-M)", unique: "Red Shift / LP1211-M (Inherited Accel)", sparks: ["Corner Adept ○", "Mile/Medium Corners ○"] },
+    seiun_sky: { label: "Seiun Sky (Angling x Scheming)", unique: "Angling x Scheming (Front Accel)", sparks: ["Groundwork", "Front Runner Corners ○"] },
+    mejiro_ryan: { label: "Mejiro Ryan (Let's Pump Some Iron!)", unique: "Let's Pump Some Iron! (Late/End Accel)", sparks: ["Late Surger Corners ○", "Outer Swell"] },
+    mejiro_dober: { label: "Mejiro Dober (Beyond the Horizon)", unique: "Beyond the Horizon (Final Corner Accel)", sparks: ["Late Surger Corners ○", "Medium Corners ○"] },
+    taiki_shuttle: { label: "Taiki Shuttle (Shooting for Victory!)", unique: "Shooting for Victory! (Sprint/Mile Accel)", sparks: ["Mile Corners ○", "Pace Chaser Corners ○"] },
+    nishino_flower: { label: "Nishino Flower (Blooming Tsubomi)", unique: "Blooming Tsubomi (Sprint/Mile Pace Accel)", sparks: ["Sprint/Mile Corners ○", "Head-On"] },
+    el_condor_pasa: { label: "El Condor Pasa (Corazón ☆ Ardiente)", unique: "Corazón ☆ Ardiente (Mile/Dirt Accel)", sparks: ["Dirt Corners ○", "Pace Chaser Corners ○"] },
+    gold_ship: { label: "Gold Ship (Summer '564' / Anchors Aweigh)", unique: "564 / Anchors Aweigh (Gold Trigger / Surge)", sparks: ["Long Corners ○", "Straightaway Spurt"] },
+    super_creek: { label: "Super Creek (Pure Heart)", unique: "Pure Heart (Mid-Race Recovery)", sparks: ["Corner Recovery ○", "Long Corners ○"] },
+    mcqueen: { label: "Mejiro McQueen (Duty of Dignity)", unique: "The Duty of Dignity Calls (Long Hold)", sparks: ["Long Straightaways ○", "Pace Chaser Corners ○"] },
+    symboli_rudolf: { label: "Symboli Rudolf (Emperor's Might)", unique: "Behold Thine Emperor's Divine Might", sparks: ["Tether", "Subdued Pace Chasers"] },
+    oguri: { label: "Christmas Oguri Cap (Festive Miracle / Triumphant Pulse)", unique: "Triumphant Pulse / Festive Miracle", sparks: ["Triple 7s", "Corner Recovery ○"] },
+    smart_falcon: { label: "Smart Falcon (SPARKLE)", unique: "SPARKLE (Dirt / Front Lead)", sparks: ["Groundwork", "Dirt Corners ○"] },
+    narita_taishin: { label: "Narita Taishin (Nemesis)", unique: "Nemesis (End Closer Surge)", sparks: ["Straightaway Spurt", "End Closer Corners ○"] }
+  };
+
+  const RAW_HORSES_BY_ID = {};
+  if (window.GM_DATA && Array.isArray(window.GM_DATA.horses)) {
+    for (const h of window.GM_DATA.horses) RAW_HORSES_BY_ID[h.id] = h;
+  }
+
+  const PARENT_CATALOG = ORDER.map((id) => {
+    const c = ALL_CHARS[id];
+    if (META_PARENT_OVERRIDES[id]) {
+      return { id, ...META_PARENT_OVERRIDES[id] };
+    }
+    const raw = RAW_HORSES_BY_ID[id];
+    const uniqRaw = raw && raw.uniqueSkill ? raw.uniqueSkill.split(" — ")[0] : `${c.name} Unique`;
+    const sparks =
+      raw && raw.parents && raw.parents.whites && raw.parents.whites.length
+        ? raw.parents.whites.slice(0, 2)
+        : [`${c.raceCategory || "Medium"} Corners ○`, `${c.style} Corners ○`];
+    return {
+      id,
+      label: `${c.name} (${uniqRaw})`,
+      unique: `${uniqRaw} (Inherited Unique)`,
+      sparks
+    };
+  });
+
+  // Normalize base Uma name (strips outfits/variants like "Christmas", "(Wedding)", "(New Year)", "(Swimsuit)", etc.)
+  function baseUmaName(name) {
+    return String(name || "")
+      .replace(/\[.*?\]\s*/g, "")
+      .replace(/\s*\(.*?\)\s*/g, " ")
+      .replace(/^(christmas|wedding|summer|swimsuit|new year|valentine|halloween|fantasy)\s+/i, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+  function isSameUma(traineeName, candidateName) {
+    const a = baseUmaName(traineeName);
+    const b = baseUmaName(candidateName);
+    return Boolean(a && b && (a === b || b.includes(a) || a.includes(b)));
+  }
+
+  // Transform a trainee's deck for Grand Concert (Light Hello Pal + Agnes Tachyon Speed core)
+  function getScenarioDeck(c) {
+    if (state.scenario !== "gc") return { comp: c.deckComp, deck: c.deck };
+    const filtered = c.deck
+      .filter((grp) => !/scenario link/i.test(grp.slot))
+      .map((grp) => {
+        if (/speed/i.test(grp.slot)) {
+          const hasTachyon = grp.cards.some((x) => cleanName(x.name) === "agnes tachyon" && x.rarity === "SSR");
+          const cards = hasTachyon ? grp.cards : [{ name: "Agnes Tachyon", rarity: "SSR" }, ...grp.cards];
+          return { ...grp, cards };
+        }
+        return grp;
+      });
+    return {
+      comp: "2 Speed / 2 Wit / 1 Pal (Light Hello) / 1 Flex",
+      deck: [
+        {
+          slot: "Pal — Scenario Link (1)",
+          cards: [
+            { name: "Light Hello", rarity: "SSR" },
+            { name: "Light Hello (Budget Pal)", rarity: "R" }
+          ]
+        },
+        ...filtered
+      ]
+    };
+  }
+
+  function getDefaultDeckKeys(c) {
+    const picked = [];
+    const { deck } = getScenarioDeck(c);
+    for (const grp of deck) {
+      const m = grp.slot.match(/\((\d+)/);
+      const count = m ? Number(m[1]) : 1;
+      const validCards = grp.cards.filter((card) => !isSameUma(c.name, card.name));
+      for (let i = 0; i < Math.min(count, validCards.length); i++) {
+        if (picked.length < 6) {
+          const card = validCards[i];
+          const k = `${card.rarity}|${cleanName(card.name)}`;
+          if (!picked.includes(k)) picked.push(k);
+        }
+      }
+    }
+    return picked;
+  }
+
+  function getSelectedDeckKeys(c) {
+    const mapKey = `${state.scenario}:${c.id}`;
+    if (!state.selectedDeckMap[mapKey]) {
+      state.selectedDeckMap[mapKey] = getDefaultDeckKeys(c);
+    } else {
+      state.selectedDeckMap[mapKey] = state.selectedDeckMap[mapKey].filter(
+        (k) => !isSameUma(c.name, k.split("|")[1] || "")
+      );
+    }
+    return state.selectedDeckMap[mapKey];
+  }
+
+  function getSelectedParents(c) {
+    if (!state.selectedParentsMap[c.id]) {
+      state.selectedParentsMap[c.id] = (c.parents && c.parents.umas ? c.parents.umas : [])
+        .filter((u) => !isSameUma(c.name, u))
+        .slice(0, 2);
+    } else {
+      state.selectedParentsMap[c.id] = state.selectedParentsMap[c.id].filter((u) => !isSameUma(c.name, u));
+    }
+    return state.selectedParentsMap[c.id];
+  }
+
+  function findParentEntry(label) {
+    const exact = PARENT_CATALOG.find((p) => p.label === label);
+    if (exact) return exact;
+    const b = baseUmaName(label);
+    return PARENT_CATALOG.find((p) => {
+      const pb = baseUmaName(p.label);
+      return b && pb && (pb === b || b.includes(pb) || pb.includes(b));
+    });
+  }
 
   const I18N = window.GM_I18N || { en: {}, id: {}, featuredId: {} };
   const t = () => I18N[state.lang] || I18N.en;
@@ -597,14 +772,69 @@
       const el = document.getElementById(id);
       if (el && val) el.innerHTML = val;
     };
-    setText("i18n-pill", tr.pillBadge);
+    setText("i18n-pill", state.scenario === "gc" ? tr.pillBadgeGC : tr.pillBadge);
     setText("i18n-title", tr.appTitle);
     setText("i18n-selected-uma", tr.selectedUma);
-    setText("i18n-quickref-title", tr.quickRefTitle);
-    setText("i18n-ref-darley", tr.refDarley);
-    setText("i18n-ref-byerley", tr.refByerley);
-    setText("i18n-ref-godolphin", tr.refGodolphin);
-    setHtml("i18n-ref-slot", tr.refSlotRuleHtml);
+    setText("i18n-quickref-title", state.scenario === "gc" ? tr.gcQuickRefTitle : tr.quickRefTitle);
+    const quickBody = document.getElementById("quick-ref-body");
+    if (quickBody) {
+      if (state.scenario === "gc") {
+        quickBody.innerHTML = `
+          <div class="ref-grid">
+            <div class="ref-item red">
+              <strong>5 Performance Tokens</strong>
+              <span>Dance, Passion, Vocal, Visual &amp; Composure. Keep all 5 balanced (avoid dropping below ~10) so you never get stuck buying Lessons/Songs.</span>
+            </div>
+            <div class="ref-item yellow">
+              <strong>Song Saving Trick</strong>
+              <span>Hold a newly unlocked Song right before a Concert and buy it immediately after so it counts toward the next Concert cycle (target 18–23 songs).</span>
+            </div>
+            <div class="ref-item blue">
+              <strong>Scenario Link Characters</strong>
+              <span><strong>Light Hello</strong> (Mandatory Pal), <strong>Agnes Tachyon</strong>, <strong>Silence Suzuka</strong>, <strong>Smart Falcon</strong>, and <strong>Mihono Bourbon</strong> boost token gains.</span>
+            </div>
+          </div>
+          <p class="muted small" style="margin-top:10px;">
+            <strong>Grand Concert Finale:</strong> Minimize optional races to preserve Performance Token turns—culminating in <em>GIRLS' LEGEND U</em>.
+          </p>
+        `;
+      } else {
+        quickBody.innerHTML = `
+          <div class="ref-grid">
+            <div class="ref-item red">
+              <strong>Darley Arabian (Red)</strong>
+              <span>${tr.refDarley}</span>
+            </div>
+            <div class="ref-item yellow">
+              <strong>Byerley Turk (Yellow)</strong>
+              <span>${tr.refByerley}</span>
+            </div>
+            <div class="ref-item blue">
+              <strong>Godolphin Barb (Blue)</strong>
+              <span>${tr.refGodolphin}</span>
+            </div>
+          </div>
+          <p class="muted small" style="margin-top:10px;">${tr.refSlotRuleHtml}</p>
+        `;
+      }
+    }
+    const capsEl = document.getElementById("scenario-caps");
+    if (capsEl) {
+      capsEl.innerHTML =
+        state.scenario === "gc"
+          ? "Caps: <strong>SPD 1600</strong> • <strong>STA 1300</strong> • <strong>POW 1300</strong> • <strong>GUT 1500</strong> • <strong>WIT 1300</strong>"
+          : "Caps: <strong>SPD 1500</strong> • <strong>STA 1400</strong> • <strong>POW 1500</strong> • <strong>GUT 1300</strong> • <strong>WIT 1300</strong>";
+    }
+    document.documentElement.setAttribute("data-scenario", state.scenario);
+    const sw = document.getElementById("scenario-switch");
+    if (sw) {
+      sw.classList.toggle("is-gc", state.scenario === "gc");
+      sw.querySelectorAll(".scenario-btn").forEach((b) => {
+        const active = b.dataset.scenario === state.scenario;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
     setText("i18n-footer-title", tr.footerTitle);
     setText("i18n-sources-btn", tr.sourcesBtn);
     setText("sources-modal-title", tr.sourcesModalTitle);
@@ -646,24 +876,11 @@
     return ASSETS.umas[id] || "";
   }
   function findParentPortrait(label) {
-    const s = label.toLowerCase();
-    const map = [
-      ["maruzensky", "maru_swim"],
-      ["seiun sky", "seiun_sky"],
-      ["mejiro ryan", ""],
-      ["mejiro dober", "mejiro_dober"],
-      ["mejiro mcqueen", "mcqueen"],
-      ["el condor pasa", "el_condor_pasa"],
-      ["super creek", "super_creek"],
-      ["gold ship", "gold_ship"],
-      ["symboli rudolf", "symboli_rudolf"],
-      ["taiki shuttle", "taiki_shuttle"],
-      ["oguri cap", "oguri"],
-      ["smart falcon", "smart_falcon"],
-      ["narita taishin", "narita_taishin"]
-    ];
-    for (const [kw, uid] of map) {
-      if (s.includes(kw) && uid && ASSETS.umas[uid]) return ASSETS.umas[uid];
+    const entry = findParentEntry(label);
+    if (entry && ASSETS.umas[entry.id]) return ASSETS.umas[entry.id];
+    const b = baseUmaName(label);
+    for (const id of ORDER) {
+      if (baseUmaName(ALL_CHARS[id].name) === b && ASSETS.umas[id]) return ASSETS.umas[id];
     }
     return "";
   }
@@ -765,10 +982,59 @@
       (isId && !c.featured
         ? "Capai Insight Lv 3+ pada ketiga Dewi sebelum Final Grandmasters untuk mendapatkan hint Firm Course Menace."
         : c.goddess.note);
-    const deckTipText = (fId && fId.deckTip) || c.deckTip;
+    const isGC = state.scenario === "gc";
+    const deckTipText = isGC ? tr.gcDeckTip : (fId && fId.deckTip) || c.deckTip;
     const skillNoteText = (fId && fId.skillNote) || c.skillNote;
-    const strategyList =
-      (fId && fId.strategy) ||
+    const gcStrategy = isId
+      ? [
+          {
+            year: "Tahun Junior",
+            bullets: [
+              "Bangun friendship & outing Light Hello lebih awal; incar 3–4 lagu pertama sebelum Konser 1.",
+              "Jaga keseimbangan 5 Performance Token (jangan biarkan ada warna di bawah ~10)."
+            ]
+          },
+          {
+            year: "Tahun Classic",
+            bullets: [
+              "Beli Technique untuk membuka lagu Friendship / Stat Mastery; gunakan trik Song Saving di sekitar jadwal Konser.",
+              "Hindari balapan opsional yang tidak perlu agar giliran pengumpulan Performance Token maksimal."
+            ]
+          },
+          {
+            year: "Tahun Senior",
+            bullets: [
+              "Dorong Speed hingga 1.500–1.600 & Wit 1.200+ lewat tumpukan pasif 18–23 lagu menuju GIRLS' LEGEND U.",
+              "Manfaatkan Skill Point Bonus dari kartu & lagu untuk memborong skill setelah Final."
+            ]
+          }
+        ]
+      : [
+          {
+            year: "Junior Year",
+            bullets: [
+              "Build support friendship & Light Hello outings early; aim for your first 3–4 songs before Concert 1.",
+              "Keep all 5 Performance Tokens balanced (avoid letting any token drop below ~10)."
+            ]
+          },
+          {
+            year: "Classic Year",
+            bullets: [
+              "Buy Techniques to unlock Friendship / Stat Mastery songs; use Song Saving right around Concert turns.",
+              "Minimize optional racing—extra races waste valuable Performance Token turns."
+            ]
+          },
+          {
+            year: "Senior Year",
+            bullets: [
+              "Leverage 18–23 stacked Song passives to push Speed toward 1,500–1,600 and Wit 1,200+ for GIRLS' LEGEND U.",
+              "Spend accumulated Skill Points from lessons and concerts after the Final."
+            ]
+          }
+        ];
+    const strategyList = isGC
+      ? gcStrategy
+      : (fId && fId.strategy) ||
       (isId && !c.featured
         ? [
             {
@@ -811,7 +1077,7 @@
             <div class="summary-meta">
               <span class="tag green">${c.style}</span>
               <span class="tag">${c.distance}</span>
-              <span class="tag amber">Grandmasters</span>
+              <span class="tag amber">${isGC ? "Grand Concert" : "Grandmasters"}</span>
             </div>
           </div>
         </div>
@@ -836,8 +1102,41 @@
       });
     }
 
-    // 2. Target Stats + Goddess Development + Training Strategy (Merged)
-    const statRows = c.supportsLongToggle && state.oguriLong ? c.statsLong : c.stats;
+    // 2. Target Stats + Goddess / Concert Targets + Training Strategy (Merged)
+    const rawStatRows = c.supportsLongToggle && state.oguriLong ? c.statsLong : c.stats;
+    const statRows = isGC
+      ? rawStatRows.map((s) =>
+          s.label === "Speed" && c.id !== "nature"
+            ? { ...s, target: "1,450–1,600", pct: 98 }
+            : s
+        )
+      : rawStatRows;
+    const scenarioBoxHtml = isGC
+      ? `
+      <div class="goddess-box">
+        <h3>${tr.gcTargetTitle}</h3>
+        <div class="gc-token-pills">
+          <span class="tk-pill tk-dance">Dance</span>
+          <span class="tk-pill tk-passion">Passion</span>
+          <span class="tk-pill tk-vocal">Vocal</span>
+          <span class="tk-pill tk-visual">Visual</span>
+          <span class="tk-pill tk-composure">Composure</span>
+        </div>
+        <div class="small"><strong>${tr.gcSongGoal}</strong></div>
+        <p class="muted small" style="margin-top:4px;">${tr.gcSongNote}</p>
+      </div>`
+      : `
+      <div class="goddess-box">
+        <h3>${tr.goddessTarget}</h3>
+        <div class="goddess-pills">
+          ${c.goddess.levels
+            .map((g) => `<span class="g-pill ${g.color}">${g.name}: Lv ${g.lv}</span>`)
+            .join("")}
+        </div>
+        <div class="small"><strong>${tr.finalSelection}</strong> ${c.goddess.finalPick}</div>
+        <p class="muted small" style="margin-top:4px;">${goddessNoteText}</p>
+      </div>`;
+
     statsCard.innerHTML = `
       <div class="card-head">
         <h2>${tr.targetStats}</h2>
@@ -858,16 +1157,7 @@
       </div>
       <p class="muted small" style="margin-top:10px;">${statNoteText}</p>
 
-      <div class="goddess-box">
-        <h3>${tr.goddessTarget}</h3>
-        <div class="goddess-pills">
-          ${c.goddess.levels
-            .map((g) => `<span class="g-pill ${g.color}">${g.name}: Lv ${g.lv}</span>`)
-            .join("")}
-        </div>
-        <div class="small"><strong>${tr.finalSelection}</strong> ${c.goddess.finalPick}</div>
-        <p class="muted small" style="margin-top:4px;">${goddessNoteText}</p>
-      </div>
+      ${scenarioBoxHtml}
 
       <hr class="section-divider" />
 
@@ -888,17 +1178,23 @@
       </div>
     `;
 
-    // 3. Support Deck (SSR / SR / R)
+    // 3. Support Deck (SSR / SR / R — Interactive up to 6 cards, scenario-aware)
+    const { comp: activeDeckComp, deck: activeDeckGroups } = getScenarioDeck(c);
+    const selectedDeck = getSelectedDeckKeys(c);
     deckCard.innerHTML = `
       <div class="card-head">
         <div>
           <h2>${tr.supportDeck}</h2>
-          <p class="muted">${tr.composition} <strong>${c.deckComp}</strong></p>
+          <p class="muted">${tr.composition} <strong>${activeDeckComp}</strong></p>
         </div>
-        <div class="rarity-bar">
-          ${["All", "SSR", "SR", "R"]
-            .map((r) => `<button class="r-btn ${state.rarity === r ? "active" : ""}" data-r="${r}">${r === "All" ? tr.showAll : r}</button>`)
-            .join("")}
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="tag green">${tr.selectedDeckCount(selectedDeck.length)}</span>
+          <button class="mini-reset-btn" id="reset-deck-btn" type="button">${tr.resetBtn}</button>
+          <div class="rarity-bar">
+            ${["All", "SSR", "SR", "R"]
+              .map((r) => `<button class="r-btn ${state.rarity === r ? "active" : ""}" data-r="${r}">${r === "All" ? tr.showAll : r}</button>`)
+              .join("")}
+          </div>
         </div>
       </div>
       <div class="lb-bar">
@@ -909,11 +1205,14 @@
               `<button class="lb-btn ${String(state.myLB) === String(lb) ? "active" : ""}" data-lb="${lb}">${lb === "any" ? tr.showAll : LB_LABEL[lb].replace("+", "")}</button>`
           )
           .join("")}
+        <span class="muted small" style="margin-left:auto;">${tr.deckSelectHint}</span>
       </div>
       <div class="deck-groups">
-        ${c.deck
+        ${activeDeckGroups
           .map((grp) => {
-            const visible = grp.cards.filter((card) => state.rarity === "All" || card.rarity === state.rarity);
+            const visible = grp.cards.filter(
+              (card) => !isSameUma(c.name, card.name) && (state.rarity === "All" || card.rarity === state.rarity)
+            );
             return `
               <div class="deck-group">
                 <div class="deck-group-title">${grp.slot}</div>
@@ -925,11 +1224,14 @@
                             const lb = lbInfo(card);
                             const locked = state.myLB !== "any" && lb.min > Number(state.myLB);
                             const thumb = getCardImg(card);
-                            return `<span class="card-chip ${locked ? "lb-locked" : ""}" title="${lb.text}">
+                            const cKey = `${card.rarity}|${cleanName(card.name)}`;
+                            const isSel = selectedDeck.includes(cKey);
+                            return `<button type="button" class="card-chip ${isSel ? "selected" : ""} ${locked ? "lb-locked" : ""}" data-ckey="${cKey}" title="${lb.text}">
+                              ${isSel ? `<span class="sel-check">✓</span>` : ""}
                               ${thumb ? `<img class="card-thumb" src="${thumb}" alt="" loading="lazy" />` : ""}
                               <span class="rar rar-${card.rarity}">${card.rarity}</span>${card.name}
                               <span class="lb-tag lb-${lb.min}">${locked ? tr.needs : ""}${lb.label}</span>
-                            </span>`;
+                            </button>`;
                           })
                           .join("")
                       : `<span class="muted small">${tr.noCardForRarity(state.rarity)}</span>`
@@ -944,6 +1246,27 @@
       <div class="callout">${deckTipText}</div>
     `;
 
+    const resetDeckBtn = document.getElementById("reset-deck-btn");
+    if (resetDeckBtn) {
+      resetDeckBtn.addEventListener("click", () => {
+        state.selectedDeckMap[`${state.scenario}:${c.id}`] = getDefaultDeckKeys(c);
+        renderDetail();
+      });
+    }
+    deckCard.querySelectorAll(".card-chip[data-ckey]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.ckey;
+        const cur = getSelectedDeckKeys(c);
+        const idx = cur.indexOf(key);
+        if (idx >= 0) {
+          cur.splice(idx, 1);
+        } else {
+          if (cur.length >= 6) cur.shift();
+          cur.push(key);
+        }
+        renderDetail();
+      });
+    });
     deckCard.querySelectorAll(".r-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.rarity = btn.dataset.r;
@@ -957,26 +1280,45 @@
       });
     });
 
-    // 3b. Recommended Parents
+    // 3b. Recommended Parents (Interactive up to 2 parents + picker dropdown, excluding self)
+    const selectedParents = getSelectedParents(c);
     if (parentsCard && c.parents) {
+      // Combine trainee's recommended parents + any custom parents user added, excluding the trainee herself
+      const displayedParents = [...new Set([...(c.parents.umas || []), ...selectedParents])].filter(
+        (u) => !isSameUma(c.name, u)
+      );
+      const selectableCatalog = PARENT_CATALOG.filter((p) => !isSameUma(c.name, p.label));
       parentsCard.innerHTML = `
         <div class="card-head">
           <div>
             <h2>${tr.recParents}</h2>
             <p class="muted">${tr.recParentsSub}</p>
           </div>
-          <span class="tag green">${tr.inheritanceTag}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="tag green">${tr.selectedParentsCount(selectedParents.length)}</span>
+            <button class="mini-reset-btn" id="reset-parents-btn" type="button">${tr.resetBtn}</button>
+          </div>
         </div>
         <div class="parent-list">
           <div class="parent-box">
             <strong class="p-label">${tr.recParentUmas}</strong>
             <div class="parent-uma-chips">
-              ${c.parents.umas
+              ${displayedParents
                 .map((u) => {
                   const pImg = findParentPortrait(u);
-                  return `<span class="parent-uma-chip">${pImg ? `<img src="${pImg}" alt="" loading="lazy" />` : ""}${u}</span>`;
+                  const isSel = selectedParents.includes(u);
+                  return `<button type="button" class="parent-uma-chip ${isSel ? "selected" : ""}" data-plabel="${u.replace(/"/g, "&quot;")}">
+                    ${isSel ? `<span class="sel-check">✓</span>` : ""}
+                    ${pImg ? `<img src="${pImg}" alt="" loading="lazy" />` : ""}${u}
+                  </button>`;
                 })
                 .join("")}
+            </div>
+            <div class="parent-picker-row">
+              <select id="add-parent-select" aria-label="Pick another Global parent">
+                <option value="">${tr.addOtherParent}</option>
+                ${selectableCatalog.map((p) => `<option value="${p.label.replace(/"/g, "&quot;")}">${p.label}</option>`).join("")}
+              </select>
             </div>
           </div>
           <div class="parent-box">
@@ -994,10 +1336,127 @@
         </div>
         <div class="callout">${tr.borrowTipHtml}</div>
       `;
+
+      const resetParentsBtn = document.getElementById("reset-parents-btn");
+      if (resetParentsBtn) {
+        resetParentsBtn.addEventListener("click", () => {
+          state.selectedParentsMap[c.id] = (c.parents.umas || [])
+            .filter((u) => !isSameUma(c.name, u))
+            .slice(0, 2);
+          renderDetail();
+        });
+      }
+      parentsCard.querySelectorAll(".parent-uma-chip[data-plabel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lbl = btn.dataset.plabel;
+          const cur = getSelectedParents(c);
+          const idx = cur.indexOf(lbl);
+          if (idx >= 0) {
+            cur.splice(idx, 1);
+          } else {
+            if (cur.length >= 2) cur.shift();
+            cur.push(lbl);
+          }
+          renderDetail();
+        });
+      });
+      const addParentSel = document.getElementById("add-parent-select");
+      if (addParentSel) {
+        addParentSel.addEventListener("change", () => {
+          if (!addParentSel.value) return;
+          const cur = getSelectedParents(c);
+          if (!cur.includes(addParentSel.value)) {
+            if (cur.length >= 2) cur.shift();
+            cur.push(addParentSel.value);
+          }
+          renderDetail();
+        });
+      }
     }
 
-    // 4. Priority Skills + Optional Leftover SP Skills Checklist
-    const optList = c.optionalSkills || [];
+    // 4. Priority Skills + Live Optional Skills driven by Selected Support Cards & Selected Parents
+    // Build live pool of skills from selected deck & selected parents
+    const liveSources = []; // { skill, sourceType: 'card'|'parent', sourceName }
+    for (const cKey of selectedDeck) {
+      const cardName = cKey.split("|")[1] || "";
+      const displayCard = cardName.replace(/\b\w/g, (ch) => ch.toUpperCase());
+      for (const sk of CARD_SKILLS[cardName] || []) {
+        liveSources.push({ skill: sk, sourceType: "card", sourceName: displayCard });
+      }
+    }
+    for (const pLabel of selectedParents) {
+      const entry = findParentEntry(pLabel);
+      const shortParent = pLabel.split(" (")[0];
+      if (entry) {
+        liveSources.push({ skill: entry.unique, sourceType: "parent", sourceName: shortParent });
+        for (const sp of entry.sparks) {
+          liveSources.push({ skill: sp, sourceType: "parent", sourceName: shortParent });
+        }
+      } else {
+        liveSources.push({ skill: pLabel, sourceType: "parent", sourceName: shortParent });
+      }
+    }
+
+    function matchSourceForSkill(skillText) {
+      const low = skillText.toLowerCase();
+      for (const item of liveSources) {
+        const keyWord = item.skill.split(" (")[0].replace(/○/g, "").trim().toLowerCase();
+        if (keyWord.length >= 4 && low.includes(keyWord)) return item;
+      }
+      return null;
+    }
+
+    // Dynamic Optional Skills:
+    // 1) Always surface Inherited Uniques from Selected Parents first (so parent swaps show immediately)
+    // 2) Then round-robin 1–2 skills from each Selected Support Card (most recently selected first, up to 10 total)
+    const impJoined = c.skills.join(" ").toLowerCase();
+    const dynamicOpt = [];
+    const seenOpt = new Set();
+    const pushOpt = (item) => {
+      if (dynamicOpt.length >= 10) return;
+      const base = item.skill.split(" (")[0].replace(/○/g, "").trim().toLowerCase();
+      if (seenOpt.has(base) || (base.length >= 4 && impJoined.includes(base))) return;
+      seenOpt.add(base);
+      dynamicOpt.push(item);
+    };
+
+    // Parents' uniques first
+    for (const pLabel of selectedParents) {
+      const entry = findParentEntry(pLabel);
+      const shortParent = pLabel.split(" (")[0];
+      if (entry) {
+        pushOpt({ skill: entry.unique, sourceType: "parent", sourceName: shortParent });
+      }
+    }
+    // Round-robin across selected cards (newest selection first) so every card is represented
+    const cardLists = [...selectedDeck].reverse().map((cKey) => {
+      const cardName = cKey.split("|")[1] || "";
+      const displayCard = cardName.replace(/\b\w/g, (ch) => ch.toUpperCase());
+      return (CARD_SKILLS[cardName] || []).map((sk) => ({ skill: sk, sourceType: "card", sourceName: displayCard }));
+    });
+    for (let round = 0; round < 3; round++) {
+      for (const list of cardLists) {
+        if (list[round]) pushOpt(list[round]);
+      }
+    }
+    // Parent white sparks if room remains
+    for (const pLabel of selectedParents) {
+      const entry = findParentEntry(pLabel);
+      const shortParent = pLabel.split(" (")[0];
+      if (entry) {
+        for (const sp of entry.sparks) pushOpt({ skill: sp, sourceType: "parent", sourceName: shortParent });
+      }
+    }
+    // Fill with static safe optional picks if fewer than 6 dynamic ones matched
+    for (const sk of c.optionalSkills || []) {
+      if (dynamicOpt.length >= 6) break;
+      const base = sk.split(" (")[0].replace(/○/g, "").trim().toLowerCase();
+      if (!seenOpt.has(base)) {
+        seenOpt.add(base);
+        dynamicOpt.push({ skill: sk, sourceType: "uma", sourceName: tr.safePicks });
+      }
+    }
+
     skillsCard.innerHTML = `
       <div class="card-head">
         <h2>${tr.importantSkills}</h2>
@@ -1009,12 +1468,18 @@
             const key = `${state.charId}:${i}`;
             const checked = state.checkedSkills.has(key);
             const icon = getSkillIcon(sk);
+            const match = matchSourceForSkill(sk);
+            const srcBadge = match
+              ? `<span class="skill-src ${match.sourceType === "card" ? "from-card" : "from-parent"}">${
+                  match.sourceType === "card" ? tr.fromCard : tr.fromParent
+                }: ${match.sourceName}</span>`
+              : "";
             return `
               <li>
                 <label class="skill-item ${checked ? "checked" : ""}">
                   <input type="checkbox" data-key="${key}" ${checked ? "checked" : ""} />
                   ${icon ? `<img class="skill-icon" src="${icon}" alt="" />` : ""}
-                  <span><strong>${i + 1}.</strong> ${sk}</span>
+                  <span><strong>${i + 1}.</strong> ${sk}${srcBadge}</span>
                 </label>
               </li>
             `;
@@ -1022,25 +1487,32 @@
           .join("")}
       </ul>
       ${
-        optList.length
+        dynamicOpt.length
           ? `
         <hr class="section-divider" />
         <div class="opt-skill-head">
           <h3>${tr.optionalSkills}</h3>
-          <span class="tag amber">${tr.safePicks}</span>
+          <span class="tag amber">${tr.dynamicOptSub}</span>
         </div>
         <ul class="skill-list" style="margin-bottom:10px;">
-          ${optList
-            .map((sk, i) => {
-              const key = `${state.charId}:opt:${i}`;
+          ${dynamicOpt
+            .map((item, i) => {
+              const key = `${state.charId}:opt:${item.skill}`;
               const checked = state.checkedSkills.has(key);
-              const icon = getSkillIcon(sk);
+              const icon = getSkillIcon(item.skill);
+              const badgeCls = item.sourceType === "card" ? "from-card" : item.sourceType === "parent" ? "from-parent" : "from-uma";
+              const badgeTxt =
+                item.sourceType === "card"
+                  ? `${tr.fromCard}: ${item.sourceName}`
+                  : item.sourceType === "parent"
+                  ? `${tr.fromParent}: ${item.sourceName}`
+                  : item.sourceName;
               return `
                 <li>
                   <label class="skill-item ${checked ? "checked" : ""}">
-                    <input type="checkbox" data-key="${key}" ${checked ? "checked" : ""} />
+                    <input type="checkbox" data-key="${key.replace(/"/g, "&quot;")}" ${checked ? "checked" : ""} />
                     ${icon ? `<img class="skill-icon" src="${icon}" alt="" />` : ""}
-                    <span>${sk}</span>
+                    <span>${item.skill}<span class="skill-src ${badgeCls}">${badgeTxt}</span></span>
                   </label>
                 </li>
               `;
@@ -1120,7 +1592,7 @@
             })
             .join("")}
         </div>
-        <div class="callout">${tr.raceTimingTipHtml}</div>
+        <div class="callout ${isGC ? "warn" : ""}">${isGC ? tr.gcRaceWarnHtml : tr.raceTimingTipHtml}</div>
       `;
 
       racesCard.querySelectorAll("input[type='checkbox']").forEach((cb) => {
@@ -1191,6 +1663,78 @@
     });
   }
 
+  // Scenario Switcher (Grandmasters ⇄ Grand Concert) with curtain overlay + staggered card animation
+  const quickRefCard = document.getElementById("quick-ref");
+  const transitionOverlay = document.getElementById("scenario-transition");
+  const stLogo = document.getElementById("st-logo");
+  const stTitle = document.getElementById("st-title");
+  const stSub = document.getElementById("st-sub");
+
+  function triggerScenarioAnimation(targetScenario) {
+    if (transitionOverlay) {
+      const isGC = targetScenario === "gc";
+      if (stLogo) stLogo.src = isGC ? "assets/scenarios/gc.png" : "assets/scenarios/gm.png";
+      if (stTitle) stTitle.textContent = isGC ? "Grand Concert" : "Grandmasters";
+      if (stSub) {
+        stSub.textContent = isGC
+          ? state.lang === "id"
+            ? "Token Performa • Lagu • Light Hello"
+            : "Performance Tokens • Songs • Light Hello"
+          : state.lang === "id"
+          ? "Tiga Dewi • Fragmen • Progenitors & Guides"
+          : "Three Goddesses • Fragments • Progenitors & Guides";
+      }
+      transitionOverlay.classList.remove("playing", "to-gc");
+      if (isGC) transitionOverlay.classList.add("to-gc");
+      void transitionOverlay.offsetWidth;
+      transitionOverlay.classList.add("playing");
+    }
+
+    const cards = [summaryCard, quickRefCard, deckCard, parentsCard, statsCard, skillsCard, racesCard].filter(Boolean);
+    cards.forEach((el, i) => {
+      el.classList.remove("scenario-anim");
+      el.style.animationDelay = `${i * 55}ms`;
+      void el.offsetWidth; // force reflow so animation replays smoothly
+      el.classList.add("scenario-anim");
+    });
+  }
+  document.querySelectorAll(".scenario-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.scenario;
+      if (next === state.scenario) return;
+      state.scenario = next;
+      try { localStorage.setItem("gm_scenario", state.scenario); } catch {}
+      applyStaticI18n();
+      renderDetail();
+      triggerScenarioAnimation(next);
+    });
+  });
+
+  // Light / Dark Theme Switcher
+  const themeSwitchBtn = document.getElementById("theme-switch");
+  const themeIconEl = document.getElementById("theme-icon");
+  const themeLabelEl = document.getElementById("theme-label");
+  function applyTheme(mode) {
+    const isDark = mode === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeIconEl) themeIconEl.textContent = isDark ? "☀️" : "🌙";
+    if (themeLabelEl) {
+      themeLabelEl.textContent =
+        state.lang === "id" ? (isDark ? "Terang" : "Gelap") : isDark ? "Light" : "Dark";
+    }
+  }
+  const savedTheme =
+    (typeof localStorage !== "undefined" && localStorage.getItem("gm_theme")) ||
+    (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  let currentTheme = savedTheme;
+  if (themeSwitchBtn) {
+    themeSwitchBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("gm_theme", currentTheme); } catch {}
+      applyTheme(currentTheme);
+    });
+  }
+
   // Language Switcher (EN ⇄ ID)
   const langSwitchBtn = document.getElementById("lang-switch");
   if (langSwitchBtn) {
@@ -1198,11 +1742,13 @@
       state.lang = state.lang === "en" ? "id" : "en";
       try { localStorage.setItem("gm_lang", state.lang); } catch {}
       applyStaticI18n();
+      applyTheme(currentTheme);
       renderSelector();
       renderDetail();
     });
   }
 
+  applyTheme(currentTheme);
   applyStaticI18n();
   renderSelector();
   renderDetail();

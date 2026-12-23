@@ -34,7 +34,23 @@ window.GM_ASSETS = {
     "mihono_bourbon": "assets/umas/mihono_bourbon.png",
     "super_creek": "assets/umas/super_creek.png",
     "mejiro_dober": "assets/umas/mejiro_dober.png",
-    "haru_urara_ny": "assets/umas/haru_urara_ny.png"
+    "haru_urara_ny": "assets/umas/haru_urara_ny.png",
+    "king_halo": "assets/umas/king_halo.png",
+    "nishino_flower": "assets/umas/nishino_flower.png",
+    "biwa_hayahide": "assets/umas/biwa_hayahide.png",
+    "narita_brian": "assets/umas/narita_brian.png",
+    "winning_ticket": "assets/umas/winning_ticket.png",
+    "grass_wonder": "assets/umas/grass_wonder.png",
+    "hishi_amazon": "assets/umas/hishi_amazon.png",
+    "mejiro_ryan": "assets/umas/mejiro_ryan.png",
+    "mejiro_bright": "assets/umas/mejiro_bright.png",
+    "satono_diamond": "assets/umas/satono_diamond.png",
+    "fine_motion": "assets/umas/fine_motion.png",
+    "sweep_tosho": "assets/umas/sweep_tosho.png",
+    "eishin_flash": "assets/umas/eishin_flash.png",
+    "fuji_kiseki": "assets/umas/fuji_kiseki.png",
+    "sakura_chiyono_o": "assets/umas/sakura_chiyono_o.png",
+    "matikane_fukukitaru": "assets/umas/matikane_fukukitaru.png"
   },
   "cards": {
     "SSR|progenitors and guides": "assets/cards/ssr_progenitors_and_guides.png",
@@ -67,7 +83,10 @@ window.GM_ASSETS = {
     "SR|fuji kiseki": "assets/cards/sr_fuji_kiseki.png",
     "SR|air groove": "assets/cards/sr_air_groove.png",
     "R|mejiro mcqueen": "assets/cards/r_mejiro_mcqueen.png",
-    "R|symboli rudolf": "assets/cards/r_symboli_rudolf.png"
+    "R|symboli rudolf": "assets/cards/r_symboli_rudolf.png",
+    "SSR|light hello": "assets/cards/ssr_light_hello.png",
+    "R|light hello": "assets/cards/r_light_hello.png",
+    "SSR|agnes tachyon": "assets/cards/ssr_agnes_tachyon.png"
   },
   "skills": {
     "recovery_gold": "assets/skills/recovery_gold.png",

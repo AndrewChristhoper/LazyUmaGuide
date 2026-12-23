@@ -8,6 +8,10 @@
   --green-dark: #4c8e19;
   --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
 }
+html[data-scenario="gc"] {
+  --green: #e11d74;
+  --green-dark: #be125c;
+}
 
 * { box-sizing: border-box; }
 body {
@@ -24,6 +28,7 @@ body {
   color: #fff;
   padding: 14px 20px;
   border-bottom: 4px solid var(--green);
+  transition: border-color 0.35s ease;
 }
 .topbar-inner {
   max-width: 1120px;
@@ -51,6 +56,24 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 6px 10px;
+  color: #f1f5f9;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background 0.15s, border-color 0.15s;
+}
+.theme-switch:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--green);
 }
 .lang-switch {
   display: inline-flex;
@@ -127,6 +150,186 @@ body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Animated Scenario Switcher */
+.scenario-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.scenario-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  min-width: 280px;
+}
+html[data-theme="dark"] .scenario-switch {
+  background: #0f172a;
+}
+.scenario-slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 8px;
+  background: var(--green);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease;
+  z-index: 0;
+}
+.scenario-switch.is-gc .scenario-slider {
+  transform: translateX(100%);
+}
+.scenario-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.scen-btn-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+.scenario-btn.active {
+  color: #fff;
+}
+.scenario-caps {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.scenario-caps strong { color: var(--text); }
+
+@keyframes scenarioSwapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.scenario-anim {
+  animation: scenarioSwapIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Visible Scenario Transition Curtain / Banner Sweep */
+.scenario-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(105, 184, 42, 0.28) 0%, rgba(15, 23, 42, 0.45) 75%);
+  backdrop-filter: blur(3px);
+}
+.scenario-transition.to-gc {
+  background: radial-gradient(circle at center, rgba(225, 29, 116, 0.32) 0%, rgba(15, 23, 42, 0.48) 75%);
+}
+.scenario-transition.playing {
+  animation: curtainFlash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes curtainFlash {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.scenario-transition-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 26px;
+  border-radius: 18px;
+  background: #131c31;
+  color: #fff;
+  border: 2px solid var(--green);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  transform: scale(0.85) translateY(14px);
+}
+.scenario-transition.playing .scenario-transition-pill {
+  animation: pillPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes pillPop {
+  0% { transform: scale(0.82) translateY(18px); opacity: 0; }
+  24% { transform: scale(1.04) translateY(0); opacity: 1; }
+  68% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(1.06) translateY(-10px); opacity: 0; }
+}
+.st-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+.st-text { display: flex; flex-direction: column; }
+.st-text strong { font-size: 1.15rem; letter-spacing: 0.02em; }
+.st-text span { font-size: 0.8rem; color: #cbd5e1; }
+.gc-token-pills {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.tk-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.tk-dance { background: #fce7f3; color: #9d174d; }
+.tk-passion { background: #fef3c7; color: #92400e; }
+.tk-vocal { background: #dbeafe; color: #1e40af; }
+.tk-visual { background: #cffafe; color: #155e75; }
+.tk-composure { background: #dcfce7; color: #166534; }
+html[data-theme="dark"] .tk-dance { background: #4c1130; color: #f9a8d4; }
+html[data-theme="dark"] .tk-passion { background: #3a280c; color: #fcd34d; }
+html[data-theme="dark"] .tk-vocal { background: #172554; color: #93c5fd; }
+html[data-theme="dark"] .tk-visual { background: #103845; color: #67e8f9; }
+html[data-theme="dark"] .tk-composure { background: #143523; color: #86efac; }
+html[data-scenario="gc"] .char-tab.active,
+html[data-scenario="gc"] .card-chip.selected,
+html[data-scenario="gc"] .parent-uma-chip.selected,
+html[data-scenario="gc"] .race-card.checked {
+  background: #fdf2f8;
+}
+html[data-theme="dark"][data-scenario="gc"] .char-tab.active,
+html[data-theme="dark"][data-scenario="gc"] .card-chip.selected,
+html[data-theme="dark"][data-scenario="gc"] .parent-uma-chip.selected,
+html[data-theme="dark"][data-scenario="gc"] .race-card.checked {
+  background: #3b1229;
 }
 
 .card {
@@ -445,12 +648,37 @@ h3 { margin: 0 0 8px; font-size: 0.95rem; }
   font-size: 0.8rem;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   background: #fff;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
 }
+.card-chip:hover { border-color: #94a3b8; }
+.card-chip.selected {
+  border-color: var(--green);
+  background: #f3fbe9;
+  box-shadow: 0 0 0 1px rgba(105, 184, 42, 0.25);
+}
+.sel-check {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--green-dark);
+}
+.mini-reset-btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mini-reset-btn:hover { border-color: var(--green); background: #f3fbe9; }
 .rar {
   font-size: 0.68rem;
   font-weight: 800;
@@ -548,11 +776,48 @@ h3 { margin: 0 0 8px; font-size: 0.95rem; }
   gap: 6px;
   padding: 4px 8px;
   background: #fff;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.14s, background 0.14s;
 }
+.parent-uma-chip:hover { border-color: #94a3b8; }
+.parent-uma-chip.selected {
+  border-color: var(--green);
+  background: #f3fbe9;
+  box-shadow: 0 0 0 1px rgba(105, 184, 42, 0.25);
+}
+.parent-picker-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.parent-picker-row select {
+  flex: 1;
+  min-width: 180px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  background: #fff;
+}
+.skill-src {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.skill-src.from-card { background: #dbeafe; color: #1e40af; }
+.skill-src.from-parent { background: #f3e8ff; color: #6b21a8; }
+.skill-src.from-uma { background: #dcfce7; color: #166534; }
 .parent-uma-chip img {
   width: 24px;
   height: 24px;
@@ -757,3 +1022,157 @@ h3 { margin: 0 0 8px; font-size: 0.95rem; }
 .source-info strong { font-size: 0.88rem; display: flex; align-items: center; gap: 4px; }
 .source-info span { font-size: 0.75rem; color: var(--muted); line-height: 1.3; }
 .ext-arrow { font-size: 0.78rem; color: var(--green-dark); }
+
+/* Dark Mode Theme */
+html[data-theme="dark"] {
+  --bg: #0b1120;
+  --card: #131c31;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #253352;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="dark"] .topbar {
+  background: linear-gradient(135deg, #090f1d 0%, #162238 100%);
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .char-tab,
+html[data-theme="dark"] .card-chip,
+html[data-theme="dark"] .parent-uma-chip,
+html[data-theme="dark"] .sources-btn,
+html[data-theme="dark"] .modal-card {
+  background: #1a2540;
+  color: var(--text);
+  border-color: var(--border);
+}
+html[data-theme="dark"] .f-btn,
+html[data-theme="dark"] .r-btn,
+html[data-theme="dark"] .lb-btn,
+html[data-theme="dark"] .mini-reset-btn,
+html[data-theme="dark"] .toggle-inline,
+html[data-theme="dark"] .deck-group,
+html[data-theme="dark"] .parent-box,
+html[data-theme="dark"] .goddess-box,
+html[data-theme="dark"] .skill-item,
+html[data-theme="dark"] .year-box,
+html[data-theme="dark"] .race-card,
+html[data-theme="dark"] .source-tile {
+  background: #0f172a;
+  color: var(--text);
+  border-color: var(--border);
+}
+html[data-theme="dark"] .char-tab.active,
+html[data-theme="dark"] .card-chip.selected,
+html[data-theme="dark"] .parent-uma-chip.selected,
+html[data-theme="dark"] .race-card.checked,
+html[data-theme="dark"] .source-tile:hover,
+html[data-theme="dark"] .sources-btn:hover,
+html[data-theme="dark"] .mini-reset-btn:hover {
+  background: #14301f;
+  border-color: var(--green);
+}
+html[data-theme="dark"] .sel-check,
+html[data-theme="dark"] .ext-arrow {
+  color: #86efac;
+}
+html[data-theme="dark"] .deck-group-title {
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .race-reason {
+  color: #cbd5e1;
+}
+html[data-theme="dark"] .stat-track {
+  background: #253352;
+}
+html[data-theme="dark"] .tag {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+html[data-theme="dark"] .tag.green,
+html[data-theme="dark"] .yr-Junior {
+  background: #143523;
+  color: #86efac;
+}
+html[data-theme="dark"] .tag.amber,
+html[data-theme="dark"] .yr-Senior {
+  background: #3a280c;
+  color: #fcd34d;
+}
+html[data-theme="dark"] .yr-Classic {
+  background: #172554;
+  color: #93c5fd;
+}
+html[data-theme="dark"] .r-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+html[data-theme="dark"] .rar-SR {
+  background: #334155;
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .lb-tag {
+  background: #123326;
+  color: #6ee7b7;
+}
+html[data-theme="dark"] .lb-tag.lb-2,
+html[data-theme="dark"] .lb-tag.lb-3 {
+  background: #1e2759;
+  color: #a5b4fc;
+}
+html[data-theme="dark"] .lb-tag.lb-4 {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+html[data-theme="dark"] .card-chip.lb-locked .lb-tag {
+  background: #451a1a;
+  color: #fca5a5;
+}
+html[data-theme="dark"] .skill-src.from-card {
+  background: #172554;
+  color: #93c5fd;
+}
+html[data-theme="dark"] .skill-src.from-parent {
+  background: #3b1759;
+  color: #d8b4fe;
+}
+html[data-theme="dark"] .skill-src.from-uma {
+  background: #143523;
+  color: #86efac;
+}
+html[data-theme="dark"] .callout {
+  background: #14223d;
+  border-color: #253d6b;
+  color: #bfdbfe;
+}
+html[data-theme="dark"] .callout.warn {
+  background: #30220c;
+  border-color: #5c4014;
+  color: #fde68a;
+}
+html[data-theme="dark"] .ref-item.red,
+html[data-theme="dark"] .g-pill.red {
+  background: #3a171c;
+  border-color: #6b242c;
+  color: #fca5a5;
+}
+html[data-theme="dark"] .ref-item.yellow,
+html[data-theme="dark"] .g-pill.yellow {
+  background: #36270c;
+  border-color: #664915;
+  color: #fcd34d;
+}
+html[data-theme="dark"] .ref-item.blue,
+html[data-theme="dark"] .g-pill.blue {
+  background: #142447;
+  border-color: #25407a;
+  color: #93c5fd;
+}
+html[data-theme="dark"] .modal-close {
+  background: #253352;
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .uma-avatar {
+  background: #1e293b;
+}

@@ -15,6 +15,10 @@
         <h1 id="i18n-title">Umamusume Training Guide</h1>
       </div>
       <div class="header-actions">
+        <button class="theme-switch" id="theme-switch" type="button" title="Toggle Light / Dark Mode" aria-label="Toggle Light or Dark Mode">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
         <button class="lang-switch" id="lang-switch" type="button" title="Switch English / Bahasa Indonesia" aria-label="Switch language between English and Indonesian">
           <span class="lang-opt active" data-lang="en">
             <svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/></svg>
@@ -35,6 +39,22 @@
   </header>
 
   <main class="container">
+    <!-- Animated Scenario Switcher Bar -->
+    <div class="scenario-bar" id="scenario-bar">
+      <div class="scenario-switch" id="scenario-switch" role="tablist" aria-label="Career Scenario">
+        <div class="scenario-slider" id="scenario-slider" aria-hidden="true"></div>
+        <button class="scenario-btn active" data-scenario="gm" role="tab" aria-selected="true" type="button">
+          <img class="scen-btn-logo" src="assets/scenarios/gm.png" alt="" /> Grandmasters
+        </button>
+        <button class="scenario-btn" data-scenario="gc" role="tab" aria-selected="false" type="button">
+          <img class="scen-btn-logo" src="assets/scenarios/gc.png" alt="" /> Grand Concert
+        </button>
+      </div>
+      <div class="scenario-caps" id="scenario-caps">
+        Caps: <strong>SPD 1500</strong> • <strong>STA 1400</strong> • <strong>POW 1500</strong> • <strong>GUT 1300</strong> • <strong>WIT 1300</strong>
+      </div>
+    </div>
+
     <!-- Compact Universal Character Selector -->
     <section class="card selector-card" id="selector-card">
       <div class="mobile-selector-bar">
@@ -49,9 +69,9 @@
       </div>
       <div class="selector-body" id="selector-body">
         <div class="selector-controls">
-          <input type="text" id="char-search" placeholder="Search Uma (34 Global trainees)..." />
+          <input type="text" id="char-search" placeholder="Search Uma (50 Global trainees)..." />
           <div class="filter-pills" id="cat-filters">
-            <button class="f-btn active" data-cat="All">All (34)</button>
+            <button class="f-btn active" data-cat="All">All (50)</button>
             <button class="f-btn" data-cat="Featured">Featured (3)</button>
             <button class="f-btn" data-cat="Sprint">Sprint</button>
             <button class="f-btn" data-cat="Mile">Mile</button>
@@ -68,6 +88,30 @@
     <!-- Character Summary + Mode Note -->
     <section class="card summary-card" id="summary-card"></section>
 
+    <!-- Collapsible Scenario Quick Ref (Right below Selected Uma) -->
+    <details class="card quick-ref" id="quick-ref">
+      <summary id="i18n-quickref-title">Grandmasters Quick Reference (Three Goddesses &amp; Fragment Rule)</summary>
+      <div id="quick-ref-body">
+        <div class="ref-grid">
+          <div class="ref-item red">
+            <strong>Darley Arabian (Red)</strong>
+            <span id="i18n-ref-darley">+50 Energy, Great Mood, Lv 6 training &amp; +35% Race Bonus (1 turn). Best for Late Dec races or energy recovery.</span>
+          </div>
+          <div class="ref-item yellow">
+            <strong>Byerley Turk (Yellow)</strong>
+            <span id="i18n-ref-byerley">Forces all supports on a training to Rainbow Train (1 turn). Best for Summer Camp &amp; stacked facilities.</span>
+          </div>
+          <div class="ref-item blue">
+            <strong>Godolphin Barb (Blue)</strong>
+            <span id="i18n-ref-godolphin">Guaranteed hints from every support on the training + big Bond boost (1 turn). Best in Junior / early Classic.</span>
+          </div>
+        </div>
+        <p class="muted small" id="i18n-ref-slot" style="margin-top:10px;">
+          <strong>Slot #1 &amp; #5 Rule:</strong> Matching the 1st and 5th fragment colors locks that Goddess 100%. Otherwise, whichever of those two appears more across all 8 slots wins (ties = 50/50).
+        </p>
+      </div>
+    </details>
+
     <!-- Row 1: Pre-Career Setup — Support Deck + Recommended Parents -->
     <section class="two-col equal-row">
       <div class="card" id="deck-card"></div>
@@ -82,28 +126,6 @@
 
     <!-- Row 3: Recommended Optional Races (Outside Goal Races) -->
     <section class="card" id="races-card"></section>
-
-    <!-- Collapsible Grandmasters Quick Ref -->
-    <details class="card quick-ref">
-      <summary id="i18n-quickref-title">Grandmasters Quick Reference (Three Goddesses &amp; Fragment Rule)</summary>
-      <div class="ref-grid">
-        <div class="ref-item red">
-          <strong>Darley Arabian (Red)</strong>
-          <span id="i18n-ref-darley">+50 Energy, Great Mood, Lv 6 training &amp; +35% Race Bonus (1 turn). Best for Late Dec races or energy recovery.</span>
-        </div>
-        <div class="ref-item yellow">
-          <strong>Byerley Turk (Yellow)</strong>
-          <span id="i18n-ref-byerley">Forces all supports on a training to Rainbow Train (1 turn). Best for Summer Camp &amp; stacked facilities.</span>
-        </div>
-        <div class="ref-item blue">
-          <strong>Godolphin Barb (Blue)</strong>
-          <span id="i18n-ref-godolphin">Guaranteed hints from every support on the training + big Bond boost (1 turn). Best in Junior / early Classic.</span>
-        </div>
-      </div>
-      <p class="muted small" id="i18n-ref-slot" style="margin-top:10px;">
-        <strong>Slot #1 &amp; #5 Rule:</strong> Matching the 1st and 5th fragment colors locks that Goddess 100%. Otherwise, whichever of those two appears more across all 8 slots wins (ties = 50/50).
-      </p>
-    </details>
 
     <!-- Footer with Sources Popup Trigger -->
     <footer class="site-footer">
@@ -181,6 +203,17 @@
             <span>F2P SR support card &amp; distance tier lists</span>
           </div>
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario Switch Transition Overlay -->
+  <div class="scenario-transition" id="scenario-transition" aria-hidden="true">
+    <div class="scenario-transition-pill" id="scenario-transition-pill">
+      <img class="st-logo" id="st-logo" src="assets/scenarios/gm.png" alt="" />
+      <div class="st-text">
+        <strong id="st-title">Grand Concert</strong>
+        <span id="st-sub">Switching scenario...</span>
       </div>
     </div>
   </div>

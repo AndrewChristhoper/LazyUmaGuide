@@ -435,6 +435,502 @@
         velocity: ["Outer Swell", "Tail Held High", "Homestretch Haste"],
         scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
       }
+    },
+    {
+      id: "king_halo",
+      name: "King Halo",
+      subtitle: "King of Emeralds (Sprint Late Surger)",
+      surface: "Turf",
+      distances: ["Sprint", "Mile"],
+      defaultDistance: "Sprint",
+      style: "Late Surger",
+      growth: { spd: 0, sta: 0, pow: 20, gut: 10, wit: 0 },
+      uniqueSkill: "Prideful King — Strong final-straight velocity if no rushed state & in back pack.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "biko_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["pocket_spd"],
+        altNote: "0% Speed + 20% Power growth: run 3 Speed + 2 Wit + Progenitors (cannot use King Halo SR Speed on trainee King Halo)."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Power (or Wit)",
+        reds: "Sprint (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Nishino Flower / Taiki Shuttle"],
+        whites: ["Sprint Corners ○", "Late Surger Corners ○", "Homestretch Haste"]
+      },
+      goals: [],
+      skills: {
+        core: ["Sprint Corners/Straights ○", "On Your Left! / Furious Feat", "Professor of Curvature"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "Nishino Flower Unique (Inherited)"],
+        velocity: ["Late Surger Corners ○", "Tail Held High", "Homestretch Haste"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "nishino_flower",
+      name: "Nishino Flower",
+      subtitle: "Tiered Petal (Sprint / Mile Pace)",
+      surface: "Turf",
+      distances: ["Sprint", "Mile"],
+      defaultDistance: "Sprint",
+      style: "Pace Chaser",
+      growth: { spd: 15, sta: 0, pow: 15, gut: 0, wit: 0 },
+      uniqueSkill: "Blooming Tsubomi — Premier final-corner acceleration for Sprint & Mile Pace Chasers!",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "biko_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["zephyr_gut"],
+        altNote: "+15% Speed / +15% Power growth caps Sprint/Mile effortlessly. Swap Yamanin Zephyr for Haru Urara SSR Guts on budget."
+      },
+      parents: {
+        blues: "9★ Power + 9★ Stamina (or Speed)",
+        reds: "Sprint or Mile (S-rank)",
+        uniques: ["Taiki Shuttle (Shooting for Victory!)", "Maruzensky (Red Shift)"],
+        whites: ["Sprint/Mile Corners ○", "Pace Chaser Corners ○", "Head-On"]
+      },
+      goals: [],
+      skills: {
+        core: ["Blooming Tsubomi (Native Accel!)", "Pace Chaser Corners ○", "Professor of Curvature"],
+        accel: ["Shooting for Victory! (Inherited)", "Red Shift (Inherited)"],
+        velocity: ["Speed Star (Fine Motion)", "Tail Held High", "Up-Tempo"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "biwa_hayahide",
+      name: "Biwa Hayahide",
+      subtitle: "pf.Victory Formula... (Medium / Long)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Long",
+      style: "Pace Chaser",
+      growth: { spd: 0, sta: 0, pow: 0, gut: 10, wit: 20 },
+      uniqueSkill: "∴win Q.E.D. — Final-corner speed boost when overtaking in top 4.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "laurel_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["creek_sta"],
+        altNote: "+20% Wit / 0% Speed growth: run 2–3 Speed + Super Creek + 1–2 Wit + Progenitors."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Long or Medium (S-rank)",
+        uniques: ["Maruzensky (Red Shift)", "Mejiro McQueen / Super Creek"],
+        whites: ["Long Corners ○", "Pace Chaser Corners ○", "Corner Recovery ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro", "VIP Pass (Native Gold Recovery)", "Long/Medium Corners ○"],
+        accel: ["Red Shift (Inherited)", "No Stopping Me!"],
+        velocity: ["Professor of Curvature", "Speed Star", "Pace Chaser Straightaways ○"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "narita_brian",
+      name: "Narita Brian",
+      subtitle: "Maverick (Medium / Long Ace)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Long",
+      style: "Pace Chaser",
+      growth: { spd: 10, sta: 20, pow: 0, gut: 0, wit: 0 },
+      uniqueSkill: "Shadow Break — Strong final-corner overtake burst (boosted if overtaking from outside).",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "laurel_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["pocket_spd"],
+        altNote: "+10% Speed / +20% Stamina growth lets you run 3 Speed + 2 Wit + Progenitors (or Super Creek for 3200m)."
+      },
+      parents: {
+        blues: "9★ Power + 9★ Speed",
+        reds: "Long or Medium (S-rank)",
+        uniques: ["Maruzensky (Red Shift)", "Mejiro Dober (if Late Surger)"],
+        whites: ["Long Corners ○", "Pace Chaser Corners ○", "Outer Swell"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro", "Shadow Break (Native)", "Long/Medium Corners ○"],
+        accel: ["Red Shift (Inherited)", "No Stopping Me!"],
+        velocity: ["Professor of Curvature", "Tail Held High", "Homestretch Haste"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "winning_ticket",
+      name: "Winning Ticket",
+      subtitle: "Go To Winning! (Medium / Long Late)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Medium",
+      style: "Late Surger",
+      growth: { spd: 0, sta: 10, pow: 20, gut: 0, wit: 0 },
+      uniqueSkill: "V is for Victory! — Explosive final-straight speed when battling in mid-pack.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["laurel_spd"],
+        altNote: "0% Speed + 20% Power growth: run 3 Speed + 2 Wit + Progenitors."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Medium or Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["Late Surger Corners ○", "Medium Corners ○", "Outer Swell"]
+      },
+      goals: [],
+      skills: {
+        core: ["On Your Left! (Native Late Accel)", "Swinging Maestro", "Late Surger Corners ○"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "Mejiro Dober Unique (Inherited)"],
+        velocity: ["Professor of Curvature", "Outer Swell", "Homestretch Haste"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "grass_wonder",
+      name: "Grass Wonder",
+      subtitle: "Rock-piercing Blue (Mile / Medium / Long)",
+      surface: "Turf",
+      distances: ["Mile", "Medium", "Long"],
+      defaultDistance: "Mile",
+      style: "Late Surger",
+      growth: { spd: 20, sta: 0, pow: 10, gut: 0, wit: 0 },
+      uniqueSkill: "Where There's a Will, There's a Way — Late-race overtake burst from back pack.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["zephyr_gut"],
+        altNote: "+20% Speed / +10% Power growth caps Mile easily; swap Flex to Super Creek for Medium/Long."
+      },
+      parents: {
+        blues: "9★ Power + 9★ Stamina",
+        reds: "Mile or Medium (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["On Your Left! (Native)", "Late Surger Corners ○", "Mile/Medium Corners ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["On Your Left! (Native Gold Accel)", "Professor of Curvature", "Late Surger Corners ○"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "Furious Feat"],
+        velocity: ["Outer Swell", "Tail Held High", "Homestretch Haste"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "hishi_amazon",
+      name: "Hishi Amazon",
+      subtitle: "Amazoness Lapis (Medium / Long End)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Medium",
+      style: "End Closer",
+      growth: { spd: 0, sta: 0, pow: 20, gut: 10, wit: 0 },
+      uniqueSkill: "I'll Take You All On! — Strong final-straight speed after overtaking on the outside.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "cb_wit"],
+        flex: ["creek_sta"],
+        altNote: "0% Speed + 20% Power growth: prioritize Speed Rainbows & Speed Blue Sparks (cannot use Hishi Amazon SR Power)."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Medium or Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["Straightaway Spurt", "End Closer Corners ○", "Outer Swell"]
+      },
+      goals: [],
+      skills: {
+        core: ["Straightaway Spurt", "Swinging Maestro", "End Closer Corners ○"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "No Stopping Me!"],
+        velocity: ["Professor of Curvature", "Outer Swell", "Uma Stan"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "mejiro_ryan",
+      name: "Mejiro Ryan",
+      subtitle: "Straight Line (Medium Late / Parent Queen)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Medium",
+      style: "Late Surger",
+      growth: { spd: 0, sta: 0, pow: 20, gut: 0, wit: 10 },
+      uniqueSkill: "Let's Pump Some Iron! — The #1 Late Surger / End Closer final-corner acceleration skill!",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["creek_sta"],
+        altNote: "0% Speed + 20% Power growth: borrow MLB Kitasan Black SSR and stack Speed Blue Sparks."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Medium (S-rank)",
+        uniques: ["Mejiro Dober (Beyond the Horizon)", "Maruzensky (Red Shift)"],
+        whites: ["Late Surger Corners ○", "Medium Corners ○", "Outer Swell"]
+      },
+      goals: [],
+      skills: {
+        core: ["Let's Pump Some Iron! (Native!)", "Swinging Maestro", "Late Surger Corners ○"],
+        accel: ["Mejiro Dober Unique (Inherited)", "On Your Left!"],
+        velocity: ["Professor of Curvature", "Outer Swell", "Tail Held High"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "mejiro_bright",
+      name: "Mejiro Bright",
+      subtitle: "Brunissage Line (Long Stayer)",
+      surface: "Turf",
+      distances: ["Long"],
+      defaultDistance: "Long",
+      style: "End Closer",
+      growth: { spd: 0, sta: 14, pow: 0, gut: 8, wit: 8 },
+      uniqueSkill: "Everlasting Grace — Long-duration late-race speed boost scaling with remaining Stamina.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "laurel_spd"],
+        wit: ["ramonu_wit", "cb_wit"],
+        flex: ["creek_sta"],
+        altNote: "Built for 3,000m+ Long tracks: pair Super Creek with her native recoveries and 9★ Speed parents."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Power",
+        reds: "Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Super Creek (Pure Heart)"],
+        whites: ["Straightaway Spurt", "Long Corners ○", "End Closer Corners ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro", "Straightaway Spurt", "Long Corners ○"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "No Stopping Me!"],
+        velocity: ["Professor of Curvature", "End Closer Straightaways ○", "Uma Stan"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "satono_diamond",
+      name: "Satono Diamond",
+      subtitle: "Natural Brilliance (Long Late Surger)",
+      surface: "Turf",
+      distances: ["Long", "Medium"],
+      defaultDistance: "Long",
+      style: "Late Surger",
+      growth: { spd: 0, sta: 15, pow: 0, gut: 0, wit: 15 },
+      uniqueSkill: "Brilliant Jewel — Strong final-straight overtake speed boost.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "laurel_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["creek_sta"],
+        altNote: "+15% Stamina / +15% Wit growth (cannot use Satono Diamond Stamina SSR on trainee Satono Diamond)."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Power",
+        reds: "Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["Long Corners ○", "Late Surger Corners ○", "Corner Recovery ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro", "Stealth Mode / Long Recovery", "Long Corners ○"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "No Stopping Me!"],
+        velocity: ["Professor of Curvature", "Late Surger Corners ○", "Homestretch Haste"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "fine_motion",
+      name: "Fine Motion",
+      subtitle: "Noble Seamair (Mile / Medium Pace)",
+      surface: "Turf",
+      distances: ["Mile", "Medium"],
+      defaultDistance: "Medium",
+      style: "Pace Chaser",
+      growth: { spd: 0, sta: 0, pow: 15, gut: 0, wit: 15 },
+      uniqueSkill: "Fairy Tale — Strong late-race velocity when battling near the front.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "marvelous_sr"],
+        flex: ["creek_sta"],
+        altNote: "Cannot use Fine Motion Wit SSR on trainee Fine Motion—use Mejiro Ramonu SSR + Marvelous Sunday SR / Agnes Tachyon SR."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Medium or Mile (S-rank)",
+        uniques: ["Maruzensky (Red Shift)", "Taiki Shuttle (for Mile)"],
+        whites: ["Pace Chaser Corners ○", "Medium/Mile Corners ○", "Right-Handed ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["Speed Star (Native!)", "Swinging Maestro (Medium)", "Pace Chaser Corners ○"],
+        accel: ["Red Shift (Inherited)", "Head-On (Pace)"],
+        velocity: ["Professor of Curvature", "Tail Held High", "Up-Tempo"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "sweep_tosho",
+      name: "Sweep Tosho",
+      subtitle: "Platanus Witch (Medium / Long End)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Medium",
+      style: "End Closer",
+      growth: { spd: 10, sta: 0, pow: 20, gut: 0, wit: 0 },
+      uniqueSkill: "Witch's Trick — Strong late-race surge when coming from behind.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "cb_wit"],
+        flex: ["creek_sta"],
+        altNote: "Cannot use Sweep Tosho SR Speed on trainee Sweep Tosho—use King Halo SR or Eishin Flash SR on budget."
+      },
+      parents: {
+        blues: "9★ Stamina + 9★ Speed (or Power)",
+        reds: "Medium or Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["Straightaway Spurt", "End Closer Corners ○", "Lone Wolf"]
+      },
+      goals: [],
+      skills: {
+        core: ["Straightaway Spurt", "Swinging Maestro", "End Closer Corners ○"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "Mejiro Dober Unique (Inherited)"],
+        velocity: ["Professor of Curvature", "Uma Stan", "Slipstream"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "eishin_flash",
+      name: "Eishin Flash",
+      subtitle: "Meisterschaft (Medium / Long Late)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Medium",
+      style: "Late Surger",
+      growth: { spd: 0, sta: 0, pow: 10, gut: 0, wit: 20 },
+      uniqueSkill: "Schwarzes Schwert — Strong final-straight velocity if zero late start / rushed.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["creek_sta"],
+        altNote: "+20% Wit / 0% Speed growth: prioritize Speed Rainbows (cannot use Eishin Flash SR Speed)."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Medium or Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["Late Surger Corners ○", "Medium Corners ○", "Outer Swell"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro", "Late Surger Corners ○", "Professor of Curvature"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "On Your Left!"],
+        velocity: ["Outer Swell", "Homestretch Haste", "Tail Held High"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "fuji_kiseki",
+      name: "Fuji Kiseki",
+      subtitle: "Shooting Star Revue (Mile Pace)",
+      surface: "Turf",
+      distances: ["Mile", "Medium"],
+      defaultDistance: "Mile",
+      style: "Pace Chaser",
+      growth: { spd: 0, sta: 0, pow: 20, gut: 0, wit: 10 },
+      uniqueSkill: "Dazzling Miracle — Final-straight speed boost when top 3 with a rival nearby.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "biko_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["pocket_spd"],
+        altNote: "0% Speed + 20% Power growth: run 3 Speed + 2 Wit + Progenitors (cannot use Fuji Kiseki SR Wit)."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Stamina",
+        reds: "Mile (S-rank)",
+        uniques: ["Taiki Shuttle (Shooting for Victory!)", "Nishino Flower / Maruzensky"],
+        whites: ["Mile Corners ○", "Pace Chaser Corners ○", "Shifting Gears"]
+      },
+      goals: [],
+      skills: {
+        core: ["Mile Maven / Shifting Gears", "Pace Chaser Corners ○", "Professor of Curvature"],
+        accel: ["Shooting for Victory! (Inherited)", "Nishino Flower Unique (Inherited)"],
+        velocity: ["Speed Star (Fine Motion)", "Tail Held High", "Up-Tempo"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "sakura_chiyono_o",
+      name: "Sakura Chiyono O",
+      subtitle: "Hana Akari (Mile / Medium Pace)",
+      surface: "Turf",
+      distances: ["Mile", "Medium"],
+      defaultDistance: "Medium",
+      style: "Pace Chaser",
+      growth: { spd: 10, sta: 0, pow: 0, gut: 10, wit: 10 },
+      uniqueSkill: "Spring Blossom — Final-straight velocity surge when battling near the front.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["creek_sta"],
+        altNote: "Balanced +10% SPD/GUT/WIT growth: swap Super Creek for Yamanin Zephyr or Vodka in Mile."
+      },
+      parents: {
+        blues: "9★ Power + 9★ Stamina",
+        reds: "Medium or Mile (S-rank)",
+        uniques: ["Maruzensky (Red Shift)", "Taiki Shuttle (for Mile)"],
+        whites: ["Spring Runner ○", "Pace Chaser Corners ○", "Medium/Mile Corners ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro (Medium)", "Pace Chaser Corners ○", "Professor of Curvature"],
+        accel: ["Red Shift (Inherited)", "Head-On (Pace)"],
+        velocity: ["Speed Star", "Tail Held High", "Spring Runner ○"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
+    },
+    {
+      id: "matikane_fukukitaru",
+      name: "Matikanefukukitaru",
+      subtitle: "Rising Luck (Medium / Long Late)",
+      surface: "Turf",
+      distances: ["Medium", "Long"],
+      defaultDistance: "Medium",
+      style: "Late Surger",
+      growth: { spd: 0, sta: 20, pow: 10, gut: 0, wit: 0 },
+      uniqueSkill: "Lucky Blessing — Late-race speed boost when blocked or trailing in mid-pack.",
+      deckPreset: {
+        scenario: ["progenitors"],
+        speed: ["kitasan_spd", "pocket_spd"],
+        wit: ["ramonu_wit", "fine_wit"],
+        flex: ["laurel_spd"],
+        altNote: "+20% Stamina / 0% Speed growth: run 3 Speed + 2 Wit + Progenitors (cannot use Fukukitaru SR Wit)."
+      },
+      parents: {
+        blues: "9★ Speed + 9★ Power",
+        reds: "Medium or Long (S-rank)",
+        uniques: ["Mejiro Ryan (Let's Pump Some Iron!)", "Mejiro Dober"],
+        whites: ["Late Surger Corners ○", "Medium/Long Corners ○", "Right-Handed ○"]
+      },
+      goals: [],
+      skills: {
+        core: ["Swinging Maestro (Long)", "Late Surger Corners ○", "Professor of Curvature"],
+        accel: ["Let's Pump Some Iron! (Inherited)", "Mejiro Dober Unique (Inherited)"],
+        velocity: ["Outer Swell", "Tail Held High", "Homestretch Haste"],
+        scenario: ["Firm Course Menace (All Goddess Lv 3+)"]
+      }
     }
   ];
 
